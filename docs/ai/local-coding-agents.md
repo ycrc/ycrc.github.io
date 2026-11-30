@@ -184,6 +184,10 @@ For example, commands that depend on a module should load the module and run the
 module load R/<version> && Rscript analysis.R
 ```
 
+### Images
+
+All four agents can read images, such as a screenshot of an error, a plot, or a figure from a paper. Save the image in the directory you started the agent in (or a directory added with `--bind`) and refer to it by its path, for example "Look at `results/loss.png` and tell me why training stalled." The agent can also view plots it creates itself. Large images use part of the conversation's context.
+
 ## Running an agent in a batch job
 
 Each agent can also run a single task without interaction and exit, so you can run it from a batch job or a shell script:
