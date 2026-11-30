@@ -239,7 +239,7 @@ An embedding is a list of numbers that represents the meaning of a text, so text
 import numpy as np
 
 docs = [
-    "Scratch storage is purged of files older than 60 days.",
+    "Scratch storage is purged of files older than 30 days.",
     "GPU jobs must request GPUs with the --gpus option.",
     "Conda environments should be built in an interactive job.",
 ]

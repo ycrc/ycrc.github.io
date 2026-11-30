@@ -48,7 +48,7 @@ By requesting and logging into a Bouchet account, you agree to abide by these ru
 
 **You are the steward of your data.** You are responsible for ensuring your data is handled in compliance with all applicable agreements and Yale policies, including any retention, disposition, or access restrictions. Set file permissions so sensitive files are not accessible to other users. Delete data when it is no longer required by your research or data agreements.
 
-**Do not use scratch for long-term storage.** Scratch is purged automatically after 60 days; artificially extending file lifetimes is prohibited. Contact YCRC if you need additional persistent storage.
+**Do not use scratch for long-term storage.** Scratch is purged automatically after 30 days; artificially extending file lifetimes is prohibited. Contact YCRC if you need additional persistent storage.
 
 **Backups are limited.** Only home and project directories are backed up, for approximately 30 days. No other storage is backed up. Maintain your own copies of critical data elsewhere.
 
