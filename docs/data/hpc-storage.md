@@ -31,7 +31,7 @@ Within your group project folder you will find your personal folder called `<you
 Group project folder locations:
 ```bash
 # Bouchet:
-/nfs/roberts/project/project_pi_<your_pi_netid>
+/nfs/roberts/project/pi_<your_pi_netid>
 
 # Mccleary/Grace:
 /gpfs/gibbs/project/<your_pi_group_name>
@@ -47,7 +47,7 @@ Home directory symlinks point to these locations as shown below:
 # Bouchet:
 
 /home/<your_netid>/project_pi_<your_pi_netid> ->
-    /nfs/roberts/project/project_pi_<your_pi_netid>
+    /nfs/roberts/project/pi_<your_pi_netid>
 
 # Old link style (to user storage location):
 
@@ -92,7 +92,7 @@ Within your group scratch folder you will find your personal folder called `<you
 Group scratch folder locations:
 ```bash
 # Bouchet:
-/nfs/roberts/scratch/scratch_pi_<your_pi_netid>
+/nfs/roberts/scratch/pi_<your_pi_netid>
 
 # Mccleary/Grace:
 /vast/palmer/scratch/<your_pi_group_name>
@@ -107,7 +107,7 @@ Home directory symlinks point to these locations as shown below:
 
 # Bouchet:
 /home/<your_netid>/scratch_pi_<your_pi_netid> ->
-    /nfs/roberts/scratch/scratch_pi_<your_pi_netid>
+    /nfs/roberts/scratch/pi_<your_pi_netid>
 
 # Old link style (to user storage location):
 
