@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://docs.ycrc.yale.edu/ai/open-webui/">
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.3.0, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.3.1, mkdocs-material-7.3.6">
     
     
       
@@ -2027,6 +2027,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-to-the-cluster" class="md-nav__link">
+    New to the cluster?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chat-with-the-ycrc-model" class="md-nav__link">
     Chat with the YCRC model
   </a>
@@ -3095,6 +3102,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#new-to-the-cluster" class="md-nav__link">
+    New to the cluster?
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#chat-with-the-ycrc-model" class="md-nav__link">
     Chat with the YCRC model
   </a>
@@ -3302,8 +3316,8 @@
 <h3 id="optional-python-environment">Optional Python environment</h3>
 <p>The <strong>Python environment for code</strong> setting determines which packages are available when the assistant runs Python. <strong>Default (YCRC)</strong> includes NumPy, pandas, SciPy, and Matplotlib. Select your own Conda environment if you want the assistant to use packages you've installed for your research.</p>
 <p>Your Conda environments appear in the list when they have <code>ipykernel</code> installed. Install it from a compute-node session, replacing <code>my_env</code> with your environment's name:</p>
-<div class="highlight"><pre><span></span><code>module load miniconda
-conda install -n my_env ipykernel
+<div class="highlight"><pre><span></span><code>module<span class="w"> </span>load<span class="w"> </span>miniconda
+conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>my_env<span class="w"> </span>ipykernel
 </code></pre></div>
 <p>Reload the launch page afterward. If the selected environment cannot run code, Open WebUI displays a banner explaining the problem and uses the default environment instead.</p>
 <p>Use <strong>Additional modules</strong> to load software modules for code the assistant runs, for example <code>R</code> or <code>SAMtools</code>. Separate multiple modules with spaces.</p>
@@ -3313,6 +3327,10 @@ conda install -n my_env ipykernel
 <p>You can run one Open WebUI session at a time. To start a new session, delete the existing one under <strong>My Interactive Sessions</strong>. Closing your browser tab does not end the Slurm job.</p>
 </div>
 <p>Your chats, settings, and uploaded files remain available when you launch a later session.</p>
+<h2 id="new-to-the-cluster">New to the cluster?</h2>
+<p>Open WebUI can walk you through getting started on Bouchet. Click the <strong>I'm new to Bouchet</strong> suggestion when you open a new chat, or ask something like "I'm new here, help me get started."</p>
+<p>The assistant asks what you want to do on the cluster and whether you've used a terminal before, then guides you step by step. It covers storage, running jobs, software, GPUs, Open OnDemand apps, and moving data. It checks your actual account as you go, and it keeps a checklist in your project directory so you can pick up where you left off in a later session.</p>
+<p>Prefer to learn by doing? Ask it to "teach me step by step," and you'll run each command yourself while it checks your results.</p>
 <h2 id="chat-with-the-ycrc-model">Chat with the YCRC model</h2>
 <h3 id="choose-a-model">Choose a model</h3>
 <p>Choose from the model menu at the top of the chat:</p>
@@ -3444,7 +3462,7 @@ What columns are in ~/data/results.csv?
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 18, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
       
     
   </small>
