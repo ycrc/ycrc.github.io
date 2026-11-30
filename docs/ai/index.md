@@ -9,7 +9,8 @@ This documentation builds on existing YCRC documentation, including:
 - Available Programs on YCRC systems: [software modules](../applications/modules.md)
 - Resource Monitoring for Users: [Jobstats](../clusters-at-yale/job-scheduling/jobstats.md)
 
-Most of which can be found by attending Intro-to-HPC or viewing the [training video](https://www.youtube.com/watch?v=Wvao_o1ACBQ)
+Most of these topics are covered in our Intro to HPC workshop and its [training video](https://www.youtube.com/watch?v=Wvao_o1ACBQ). New to Bouchet? The [Open WebUI assistant](open-webui.md#new-to-the-cluster) can also walk you through them on your own account.
+
 ## Scope
 
 Covered workflows:

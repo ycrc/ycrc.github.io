@@ -3,6 +3,7 @@
 
 !!! info "New to HPC?"
     Are you new to HPC clusters? Or used one before but new to Yale's systems? We encourage you to watch our [Introduction to HPC workshop](https://www.youtube.com/watch?v=Wvao_o1ACBQ).
+    On Bouchet, you can also get a guided, hands-on introduction from our [Open WebUI assistant](../ai/open-webui.md#new-to-the-cluster).
 
 ## HPC Clusters
 

@@ -42,6 +42,14 @@ Open WebUI itself does not need a GPU, so GPU partitions are not offered when la
 
 Your chats, settings, and uploaded files remain available when you launch a later session.
 
+## New to the cluster?
+
+Open WebUI can walk you through getting started on Bouchet. Click the **I'm new to Bouchet** suggestion when you open a new chat, or ask something like "I'm new here, help me get started."
+
+The assistant asks what you want to do on the cluster and whether you've used a terminal before, then guides you step by step. It covers storage, running jobs, software, GPUs, Open OnDemand apps, and moving data. It checks your actual account as you go, and it keeps a checklist in your project directory so you can pick up where you left off in a later session.
+
+Prefer to learn by doing? Ask it to "teach me step by step," and you'll run each command yourself while it checks your results.
+
 ## Chat with the YCRC model
 
 ### Choose a model

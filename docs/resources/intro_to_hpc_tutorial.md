@@ -23,3 +23,7 @@ This tutorial introduces the basic workflow for using Yale's High Performance Co
 - [Exercise Repo](https://github.com/ycrc/Intro-to-HPC/tree/main)
 
 - [Cheat Sheet](https://docs.google.com/document/d/1dV4pMaT1_RFosVPodX9Tzb3ys7Hk7b3SVCGGUT0PK0U/edit?tab=t.0#heading=h.cfh7tpkcbs0v)
+
+## Practice on your own account
+
+After the workshop, try the guided walkthrough in [Open WebUI](../ai/open-webui.md#new-to-the-cluster) on Bouchet. It covers the same topics using your own storage and jobs, and keeps a checklist so you can go at your own pace.

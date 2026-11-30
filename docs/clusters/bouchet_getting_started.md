@@ -1,5 +1,8 @@
 # Bouchet Getting Started
 
+!!! tip "Want a guided start?"
+    The [Open WebUI assistant](../ai/open-webui.md#new-to-the-cluster) can walk you through setting up on Bouchet, checking your groups, storage, and first jobs as you go.
+
 The Bouchet HPC cluster is YCRC's first installation at [Massachusetts High Performance Computing Center (MGHPCC)](https://www.mghpcc.org/). 
 Bouchet is the planned successor to both Grace and McCleary, with the majority of HPC infrastructure refreshes and growth deployed at MGHPCC going forward.
 

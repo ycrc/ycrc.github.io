@@ -7,6 +7,8 @@ Before requesting assistance, we encourage you to take a look at the relevant do
 If you are new to the cluster, please watch our [Intro to HPC tutorial](http://research.computing.yale.edu/intro-to-hpc) available on the [YCRC 
 YouTube Channel](https://ycrc.yale.edu/youtube) as it covers many common usages of the systems.
 
+Quick questions about Slurm, storage, or software? On Bouchet, our [Open WebUI assistant](/ai/open-webui/) can often answer them right away and check your jobs and files for you. For anything it can't solve, we're happy to help.
+
 ## Troubleshoot Login
 
 If you are having trouble logging in to the cluster, please see our [Troubleshoot Login](/clusters-at-yale/troubleshoot/) guide.
