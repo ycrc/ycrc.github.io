@@ -231,9 +231,39 @@ For scanned PDFs, or pages where layout and figures matter, render each page as 
 
 The model supports OpenAI-style function calling (`tools` and `tool_choice`), including several tool calls in one response, for example to extract records into a defined structure.
 
+### Embeddings
+
+An embedding is a list of numbers that represents the meaning of a text, so texts with similar meanings get similar embeddings. Use embeddings to search documents by meaning rather than exact words, find duplicates, or group texts by topic. Request them with the model name `ycrc-embed` and the same key and module:
+
+```python
+import numpy as np
+
+docs = [
+    "Scratch storage is purged of files older than 60 days.",
+    "GPU jobs must request GPUs with the --gpus option.",
+    "Conda environments should be built in an interactive job.",
+]
+doc_vectors = np.array([d.embedding for d in
+    client.embeddings.create(model="ycrc-embed", input=docs).data])
+
+task = "Given a question, retrieve passages that answer it"
+question = "How long are files kept in scratch?"
+query = client.embeddings.create(model="ycrc-embed",
+    input=[f"Instruct: {task}\nQuery:{question}"]).data[0].embedding
+
+scores = doc_vectors @ np.array(query)   # vectors are normalized: this is cosine similarity
+print(docs[scores.argmax()])
+```
+
+- **Queries and documents are embedded differently.** For search, start each query with a one-sentence instruction describing the task, as above; embed the documents being searched as plain text. Both must use `ycrc-embed`.
+- **Send texts in batches.** One request can embed a list of texts; batches of up to about 100 are efficient. Each text can be up to 32,768 tokens; split longer documents into passages, which also gives more precise search results.
+- **Store the vectors.** Each embedding has 4,096 numbers. Compute embeddings for a collection once and save them, for example as a NumPy array, rather than recomputing them for every search.
+
+The model is Octen-Embedding-8B, which is multilingual: a query in one language can find documents in another. Embedding requests have their own per-user limit, separate from chat requests.
+
 ## Limits and fair use
 
-The model is shared by everyone who uses it. Each user can have a limited number of requests in progress at once; the limit is larger when the server is quiet and shrinks as more people use it. Requests from scripts can use up to three quarters of your allowance, so your own coding-agent or Open WebUI sessions stay responsive while a batch job runs.
+The model is shared by everyone who uses it. Each user can have a limited number of requests in progress at once; the limit is larger when the server is quiet and shrinks as more people use it. Requests from scripts can use up to three quarters of your allowance, so your own coding-agent or Open WebUI sessions stay responsive while a batch job runs. Scripts also run at lower priority than coding agents and Open WebUI: when the model is busy, interactive requests are served first, so script requests may wait longer.
 
 Requests over the limit wait their turn. If a request waits too long, the server returns HTTP 429 (`rate_limit_exceeded`); retry it after a short delay. The OpenAI and Anthropic packages retry automatically (set `max_retries` higher for long jobs, as in the example above).
 
@@ -244,7 +274,7 @@ Good practice:
 - Test your prompts on a small sample before processing a whole dataset.
 - Check a sample of the model's answers yourself. AI output can be wrong, and errors in a dataset are easy to miss.
 
-**Not available:** embeddings, reranking, audio input, direct PDF input, the OpenAI Batch and Files APIs, and the `min_p` and `logit_bias` sampling options. If your work needs these, [contact YCRC](https://docs.ycrc.yale.edu/#get-help); for embeddings in the meantime, you can run a small embedding model yourself with [Hugging Face](huggingface.md) or [vLLM](vllm.md).
+**Not available:** reranking, audio input, direct PDF input, the OpenAI Batch and Files APIs, and the `min_p` and `logit_bias` sampling options. If your work needs these, [contact YCRC](https://docs.ycrc.yale.edu/#get-help).
 
 ## Privacy and usage records
 
