@@ -2059,6 +2059,19 @@
     HPC tools and workflows
   </a>
   
+    <nav class="md-nav" aria-label="HPC tools and workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    Images
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3088,6 +3101,19 @@
     HPC tools and workflows
   </a>
   
+    <nav class="md-nav" aria-label="HPC tools and workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#images" class="md-nav__link">
+    Images
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3299,6 +3325,8 @@ claude<span class="w"> </span>--bind<span class="w"> </span>/path/to/data1,/path
 <p>For example, commands that depend on a module should load the module and run the program in the same shell command:</p>
 <div class="highlight"><pre><span></span><code>module<span class="w"> </span>load<span class="w"> </span>R/&lt;version&gt;<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>Rscript<span class="w"> </span>analysis.R
 </code></pre></div>
+<h3 id="images">Images</h3>
+<p>All four agents can read images, such as a screenshot of an error, a plot, or a figure from a paper. Save the image in the directory you started the agent in (or a directory added with <code>--bind</code>) and refer to it by its path, for example "Look at <code>results/loss.png</code> and tell me why training stalled." The agent can also view plots it creates itself. Large images use part of the conversation's context.</p>
 <h2 id="running-an-agent-in-a-batch-job">Running an agent in a batch job</h2>
 <p>Each agent can also run a single task without interaction and exit, so you can run it from a batch job or a shell script:</p>
 <table>
@@ -3374,7 +3402,7 @@ claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Run an
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 5, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
       
     
   </small>
