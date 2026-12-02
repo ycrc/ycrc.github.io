@@ -59,40 +59,38 @@ YCRC occasionally updates the hosted model. A session that was started before an
 
 The model is shared by all users. When several people are using it at once, each user can have a limited number of requests in progress at a time; additional requests from the same user wait their turn, which can make a session with many parallel subagents slower. Your own scripts that [call the model directly](hosted-model-api.md) share this allowance, but can use at most three quarters of it, so a running batch job does not stall your agent sessions. In rare cases of very heavy use, a request may be refused with a "too many concurrent requests" message; the agents retry automatically.
 
-## Extended reasoning
+## Reasoning effort
 
-By default the model reasons briefly before each answer. This keeps responses fast while helping it follow instructions reliably over long sessions.
+The model reasons before each answer, which helps it follow instructions reliably over long sessions. By default it reasons briefly, which keeps responses fast.
 
-Extended reasoning gives the model more opportunity to work through difficult problems before answering. It is not the default because it increases response time and can generate substantially more output, which is usually unnecessary for routine coding work.
+More reasoning gives the model more opportunity to work through difficult problems before answering. It increases response time and can generate substantially more output, which is usually unnecessary for routine coding work. Less reasoning, or none, makes simple tasks faster.
 
-There are two ways to use it:
+There are two ways to adjust it:
 
-1. **For an entire session:** start the interface with `YCRC_THINKING=1`.
+1. **For a session:** set the reasoning effort in the interface.
 2. **For an individual task:** Claude and Pi can delegate that task to a separate reasoning agent.
 
-### Enable reasoning for a whole session
+### Set reasoning effort for a session
 
-Set `YCRC_THINKING=1` when starting an interface:
+Each interface has its own setting:
 
-```bash
-YCRC_THINKING=1 pi
-YCRC_THINKING=1 claude
-YCRC_THINKING=1 codex
-YCRC_THINKING=1 copilot
-```
+| Interface | At startup | During a session |
+| --- | --- | --- |
+| Pi | `pi --thinking high` (`off`, `minimal`, `low`, `medium`, `high`, `xhigh`) | Shift+Tab cycles the level for the session; to keep a level as your default, choose it in Pi's thinking-level selector and press Ctrl+S |
+| Claude | `claude --effort high` (`low`, `medium`, `high`, `max`) | `/effort` |
+| Codex | `codex -c model_reasoning_effort=high` (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`) | `/model` |
+| Copilot | `copilot --reasoning-effort high` (`low`, `medium`, `high`, `xhigh`) | |
 
-The interface prints a short confirmation at startup, and the displayed model name gains a `-think` suffix.
+The model has three reasoning levels, so neighboring settings may behave the same: `low` and `minimal` give brief reasoning, `medium` and `high` give more, and `xhigh` and `max` give the most. In Pi and Codex, `off` and `none` turn reasoning off.
 
-The setting applies only to that session. Start the interface normally to return to the default behavior.
-
-Extended reasoning is most useful for tasks such as:
+Higher effort is most useful for tasks such as:
 
 - Debugging behavior with a non-obvious cause
 - Reasoning about an algorithm, numerical method, or statistical approach
 - Planning a complicated multi-step refactor
 - Checking work where a subtle mistake could be costly
 
-For routine editing, file navigation, simple commands, and short questions, the default mode is usually faster and more appropriate.
+For routine editing, file navigation, simple commands, and short questions, lower effort is usually faster and more appropriate.
 
 ### Delegate an individual task
 
@@ -130,11 +128,11 @@ Normal session
 or:
 
 ```text
-YCRC_THINKING=1 session
+High-effort session
   └─ quick-task → default reasoning for one routine task
 ```
 
-This can be more efficient than enabling extended reasoning for an entire session when only part of the work benefits from it.
+This can be more efficient than raising the effort for an entire session when only part of the work benefits from it.
 
 ## Where agents can run
 
