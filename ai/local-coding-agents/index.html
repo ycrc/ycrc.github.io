@@ -2008,16 +2008,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#extended-reasoning" class="md-nav__link">
-    Extended reasoning
+  <a href="#reasoning-effort" class="md-nav__link">
+    Reasoning effort
   </a>
   
-    <nav class="md-nav" aria-label="Extended reasoning">
+    <nav class="md-nav" aria-label="Reasoning effort">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#enable-reasoning-for-a-whole-session" class="md-nav__link">
-    Enable reasoning for a whole session
+  <a href="#set-reasoning-effort-for-a-session" class="md-nav__link">
+    Set reasoning effort for a session
   </a>
   
 </li>
@@ -3050,16 +3050,16 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#extended-reasoning" class="md-nav__link">
-    Extended reasoning
+  <a href="#reasoning-effort" class="md-nav__link">
+    Reasoning effort
   </a>
   
-    <nav class="md-nav" aria-label="Extended reasoning">
+    <nav class="md-nav" aria-label="Reasoning effort">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#enable-reasoning-for-a-whole-session" class="md-nav__link">
-    Enable reasoning for a whole session
+  <a href="#set-reasoning-effort-for-a-session" class="md-nav__link">
+    Set reasoning effort for a session
   </a>
   
 </li>
@@ -3217,31 +3217,56 @@ claude
 <p>YCRC occasionally updates the hosted model. A session that was started before an update may report that its model does not exist or is unavailable. Exit the agent and start it again (after <code>module load local-coding-agents</code> in a new shell); new sessions always use the current model.</p>
 <h3 id="busy-periods">Busy periods</h3>
 <p>The model is shared by all users. When several people are using it at once, each user can have a limited number of requests in progress at a time; additional requests from the same user wait their turn, which can make a session with many parallel subagents slower. Your own scripts that <a href="../hosted-model-api/">call the model directly</a> share this allowance, but can use at most three quarters of it, so a running batch job does not stall your agent sessions. In rare cases of very heavy use, a request may be refused with a "too many concurrent requests" message; the agents retry automatically.</p>
-<h2 id="extended-reasoning">Extended reasoning</h2>
-<p>By default the model reasons briefly before each answer. This keeps responses fast while helping it follow instructions reliably over long sessions.</p>
-<p>Extended reasoning gives the model more opportunity to work through difficult problems before answering. It is not the default because it increases response time and can generate substantially more output, which is usually unnecessary for routine coding work.</p>
-<p>There are two ways to use it:</p>
+<h2 id="reasoning-effort">Reasoning effort</h2>
+<p>The model reasons before each answer, which helps it follow instructions reliably over long sessions. By default it reasons briefly, which keeps responses fast.</p>
+<p>More reasoning gives the model more opportunity to work through difficult problems before answering. It increases response time and can generate substantially more output, which is usually unnecessary for routine coding work. Less reasoning, or none, makes simple tasks faster.</p>
+<p>There are two ways to adjust it:</p>
 <ol>
-<li><strong>For an entire session:</strong> start the interface with <code>YCRC_THINKING=1</code>.</li>
+<li><strong>For a session:</strong> set the reasoning effort in the interface.</li>
 <li><strong>For an individual task:</strong> Claude and Pi can delegate that task to a separate reasoning agent.</li>
 </ol>
-<h3 id="enable-reasoning-for-a-whole-session">Enable reasoning for a whole session</h3>
-<p>Set <code>YCRC_THINKING=1</code> when starting an interface:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">YCRC_THINKING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>pi
-<span class="nv">YCRC_THINKING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>claude
-<span class="nv">YCRC_THINKING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>codex
-<span class="nv">YCRC_THINKING</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>copilot
-</code></pre></div>
-<p>The interface prints a short confirmation at startup, and the displayed model name gains a <code>-think</code> suffix.</p>
-<p>The setting applies only to that session. Start the interface normally to return to the default behavior.</p>
-<p>Extended reasoning is most useful for tasks such as:</p>
+<h3 id="set-reasoning-effort-for-a-session">Set reasoning effort for a session</h3>
+<p>Each interface has its own setting:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>At startup</th>
+<th>During a session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pi</td>
+<td><code>pi --thinking high</code> (<code>off</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>)</td>
+<td>Shift+Tab cycles the level for the session; to keep a level as your default, choose it in Pi's thinking-level selector and press Ctrl+S</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td><code>claude --effort high</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>max</code>)</td>
+<td><code>/effort</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex -c model_reasoning_effort=high</code> (<code>none</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>)</td>
+<td><code>/model</code></td>
+</tr>
+<tr>
+<td>Copilot</td>
+<td><code>copilot --reasoning-effort high</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The model has three reasoning levels, so neighboring settings may behave the same: <code>low</code> and <code>minimal</code> give brief reasoning, <code>medium</code> and <code>high</code> give more, and <code>xhigh</code> and <code>max</code> give the most. In Pi and Codex, <code>off</code> and <code>none</code> turn reasoning off.</p>
+<p>Higher effort is most useful for tasks such as:</p>
 <ul>
 <li>Debugging behavior with a non-obvious cause</li>
 <li>Reasoning about an algorithm, numerical method, or statistical approach</li>
 <li>Planning a complicated multi-step refactor</li>
 <li>Checking work where a subtle mistake could be costly</li>
 </ul>
-<p>For routine editing, file navigation, simple commands, and short questions, the default mode is usually faster and more appropriate.</p>
+<p>For routine editing, file navigation, simple commands, and short questions, lower effort is usually faster and more appropriate.</p>
 <h3 id="delegate-an-individual-task">Delegate an individual task</h3>
 <p>Claude and Pi can use a different reasoning mode for an individual delegated task without changing the rest of the session.</p>
 <p>Two managed agents are available:</p>
@@ -3291,10 +3316,10 @@ claude
   └─ deep-reasoning → extended reasoning for one difficult task
 </code></pre></div>
 <p>or:</p>
-<div class="highlight"><pre><span></span><code>YCRC_THINKING=1 session
+<div class="highlight"><pre><span></span><code>High-effort session
   └─ quick-task → default reasoning for one routine task
 </code></pre></div>
-<p>This can be more efficient than enabling extended reasoning for an entire session when only part of the work benefits from it.</p>
+<p>This can be more efficient than raising the effort for an entire session when only part of the work benefits from it.</p>
 <h2 id="where-agents-can-run">Where agents can run</h2>
 <p>Start the agent in a <strong>non-hidden subdirectory</strong> of an allowed storage location, such as your home, project, scratch, or approved PI storage.</p>
 <p>For example:</p>
@@ -3402,7 +3427,7 @@ claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Run an
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
       
     
   </small>

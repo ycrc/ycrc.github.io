@@ -3382,7 +3382,7 @@
 </tr>
 <tr>
 <td><code>ycrc-local-think</code></td>
-<td>Extended reasoning. Slower and produces more output; use it for difficult problems such as multi-step calculations or statistics.</td>
+<td>More reasoning: at least <code>medium</code> effort (see below). Slower and produces more output; use it for difficult problems such as multi-step calculations or statistics.</td>
 </tr>
 </tbody>
 </table>
@@ -3395,6 +3395,7 @@
 <span class="p">)</span>
 </code></pre></div>
 <p>In YCRC testing, this made a sentiment-classification job about eight times faster with the same accuracy.</p>
+<p><strong>Choose how much the model reasons</strong> with <code>reasoning_effort</code>: <code>"none"</code> (no reasoning), <code>"low"</code> (the default), <code>"medium"</code>, or <code>"xhigh"</code> (the most; slower, and rarely better than <code>"medium"</code>). <code>"minimal"</code>, <code>"high"</code> and <code>"max"</code> are also accepted and behave like <code>"low"</code>, <code>"medium"</code> and <code>"xhigh"</code>. With the <code>anthropic</code> package, use <code>thinking={"type": "disabled"}</code> to turn reasoning off.</p>
 <p>When reasoning is on, the model's reasoning is returned separately in <code>response.choices[0].message.reasoning</code>, and the answer in <code>content</code> may begin with blank lines; use <code>.strip()</code>. Reasoning also counts toward <code>max_tokens</code>: if you set a small <code>max_tokens</code> with reasoning on, <code>content</code> can be empty because the limit was reached during reasoning.</p>
 <h2 id="process-many-items">Process many items</h2>
 <p>Send requests <strong>concurrently</strong> rather than one after another. The server processes many requests at once, so a few parallel requests finish several times faster. This example labels every line of a text file and saves each completed result as it arrives. If interrupted, restarting skips saved items; requests that finished but were not yet written may run again:</p>
@@ -3593,7 +3594,7 @@ python<span class="w"> </span>label.py<span class="w"> </span>abstracts.txt<span
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 2, 2026</span>
       
     
   </small>
