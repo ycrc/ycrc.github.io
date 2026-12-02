@@ -62,7 +62,7 @@ The `anthropic` package works the same way, reading `ANTHROPIC_BASE_URL` and `AN
 | Model | Behavior |
 | --- | --- |
 | `ycrc-local` | Reasons briefly before answering. A good default for most tasks. |
-| `ycrc-local-think` | Extended reasoning. Slower and produces more output; use it for difficult problems such as multi-step calculations or statistics. |
+| `ycrc-local-think` | More reasoning: at least `medium` effort (see below). Slower and produces more output; use it for difficult problems such as multi-step calculations or statistics. |
 
 `ycrc-local` always refers to the model YCRC currently hosts, so your scripts do not need a new model name when YCRC updates the service. To find out which model is being served, list the models with `curl $OPENAI_BASE_URL/models -H "Authorization: Bearer $OPENAI_API_KEY"`. The model can read up to 262,144 tokens per request, including its answer.
 
@@ -77,6 +77,8 @@ response = client.chat.completions.create(
 ```
 
 In YCRC testing, this made a sentiment-classification job about eight times faster with the same accuracy.
+
+**Choose how much the model reasons** with `reasoning_effort`: `"none"` (no reasoning), `"low"` (the default), `"medium"`, or `"xhigh"` (the most; slower, and rarely better than `"medium"`). `"minimal"`, `"high"` and `"max"` are also accepted and behave like `"low"`, `"medium"` and `"xhigh"`. With the `anthropic` package, use `thinking={"type": "disabled"}` to turn reasoning off.
 
 When reasoning is on, the model's reasoning is returned separately in `response.choices[0].message.reasoning`, and the answer in `content` may begin with blank lines; use `.strip()`. Reasoning also counts toward `max_tokens`: if you set a small `max_tokens` with reasoning on, `content` can be empty because the limit was reached during reasoning.
 
