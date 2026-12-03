@@ -2872,8 +2872,9 @@
                 
                 <h1 id="job-performance-monitoring">Job Performance Monitoring</h1>
 <p>We have recently deployed a new tool for measuring and monitoring job performance called <a href="https://github.com/ycrc/jobstats"><code>jobstats</code></a>. 
-Available on all clusters, <code>jobstats</code> provides a report of the utilization of CPU, Memory, and GPU resources for in-progress and recently completed jobs. 
-To generate the report simply run (replacing the ID number of the job in question):</p>
+Available on all clusters, <code>jobstats</code> provides a report of the utilization of CPU, Memory, and GPU resources for in-progress and recently completed jobs.</p>
+<p>To access browse jobstats results for your recent jobs via our <a href="https://docs.ycrc.yale.edu/clusters-at-yale/access/ood/#user-portal">User portal graphical interface</a>, go to the User Portal and click 'My Week' within the list in the left sidebar.</p>
+<p>To generate a jobstats report from the terminal, use the <code>jobstats</code> command as below (replacing the ID number of the job in question). Note the weblink at the end of the output; this takes you directly to the User Portal version, which additionally includes plots of performance over time. </p>
 <div class="highlight"><pre><span></span><code>[ab123@login1.bouchet ~]$ jobstats 123456789
 ================================================================================
                               Slurm Job Statistics
@@ -2915,11 +2916,10 @@ To generate the report simply run (replacing the ID number of the job in questio
 
                                      Notes
 ================================================================================
-  * To view a graphical report of this job's performance, see:
+  * To view a graphical report of this job&#39;s performance, see:
       https://ood-bouchet.ycrc.yale.edu/pun/sys/ycrc_userportal/jobefficiency/123456789
     Have a nice day!
 </code></pre></div>
-<p>When viewed from our <a href="https://docs.ycrc.yale.edu/clusters-at-yale/access/ood/#user-portal">User portal graphical interface</a>, these statistics are enhanced with plots of performance over time.</p>
 <p><img alt="jobstats web" src="/img/ood_jobstats.jpg" /></p>
 <p>This is a great way to monitor your job's behavior and resource utilization over time. </p>
                 
@@ -2930,7 +2930,7 @@ To generate the report simply run (replacing the ID number of the job in questio
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 30, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 3, 2026</span>
       
     
   </small>
