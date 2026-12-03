@@ -1,8 +1,12 @@
 # Job Performance Monitoring
 
 We have recently deployed a new tool for measuring and monitoring job performance called [`jobstats`](https://github.com/ycrc/jobstats). 
-Available on all clusters, `jobstats` provides a report of the utilization of CPU, Memory, and GPU resources for in-progress and recently completed jobs. 
-To generate the report simply run (replacing the ID number of the job in question):
+Available on all clusters, `jobstats` provides a report of the utilization of CPU, Memory, and GPU resources for in-progress and recently completed jobs.
+
+To access browse jobstats results for your recent jobs via our [User portal graphical interface](https://docs.ycrc.yale.edu/clusters-at-yale/access/ood/#user-portal), go to the User Portal and click 'My Week' within the list in the left sidebar.
+
+To generate a jobstats report from the terminal, use the `jobstats` command as below (replacing the ID number of the job in question). Note the weblink at the end of the output; this takes you directly to the User Portal version, which additionally includes plots of performance over time. 
+
 
 ```
 [ab123@login1.bouchet ~]$ jobstats 123456789
@@ -50,8 +54,6 @@ To generate the report simply run (replacing the ID number of the job in questio
       https://ood-bouchet.ycrc.yale.edu/pun/sys/ycrc_userportal/jobefficiency/123456789
     Have a nice day!
 ```
-
-When viewed from our [User portal graphical interface](https://docs.ycrc.yale.edu/clusters-at-yale/access/ood/#user-portal), these statistics are enhanced with plots of performance over time.
 
 ![jobstats web](/img/ood_jobstats.jpg)
 
