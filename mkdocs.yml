@@ -202,17 +202,20 @@ nav:
             - "Overview": ai/aicodingtools.md
             - "Local Coding Agents on Bouchet": ai/local-coding-agents.md
             - "Commercial Coding Agents": ai/commercial-coding-agents.md
-        - "GPU monitoring and detection": ai/gpu-jobstats.md
-        - "LLMs and GPU Availability": ai/resources.md
-        - "Ollama": ai/ollama.md
-        - "Ollama Exercises": ai/exercises.md
-        - "Hugging Face": ai/huggingface.md
-        - "vLLM": ai/vllm.md
-        - "Hosted LLM API": ai/hosted-model-api.md
-        - "Multi-GPU Submission Scripts": ai/miniconda-multigpu.md
-        - "National AI Research Resource (NAIRR)": ai/nairr.md
-        - "Open WebUI": ai/open-webui.md
-        - "Clarity Platform": ai/clarity.md
+        - "AI Tools":
+            - "Hosted LLM API": ai/hosted-model-api.md
+            - "Open WebUI": ai/open-webui.md
+            - "Ollama": ai/ollama.md
+            - "vLLM": ai/vllm.md
+            - "Hugging Face": ai/huggingface.md
+            - "Ollama Exercises": ai/exercises.md
+        - "Cluster Resources":
+            - "GPU monitoring and detection": ai/gpu-jobstats.md
+            - "LLMs and GPU Availability": ai/resources.md
+            - "Multi-GPU Submission Scripts": ai/miniconda-multigpu.md
+        - "Other Resources":
+            - "National AI Research Resource (NAIRR)": ai/nairr.md
+            - "Clarity Platform": ai/clarity.md
 
     - Software & Tools:
         - "Overview": clusters-at-yale/guides/index.md
