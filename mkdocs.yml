@@ -196,6 +196,11 @@ nav:
                 - "Hosting a UCSC Track Hub": data/hosting-UCSC-trackhub.md
             - data/glossary.md
 
+    - "AI Coding Agents":
+        - "Overview": ai/aicodingtools.md
+        - "Local Coding Agents on Bouchet": ai/local-coding-agents.md
+        - "Commercial Coding Agents": ai/commercial-coding-agents.md
+
     - "AI & Machine Learning":
         - "AI & ML Overview": ai/index.md
         - "GPU monitoring and detection": ai/gpu-jobstats.md
@@ -207,10 +212,6 @@ nav:
         - "Hosted LLM API": ai/hosted-model-api.md
         - "Multi-GPU Submission Scripts": ai/miniconda-multigpu.md
         - "National AI Research Resource (NAIRR)": ai/nairr.md
-        - "AI Coding Agents":
-            - "Overview": ai/aicodingtools.md
-            - "Local Coding Agents on Bouchet": ai/local-coding-agents.md
-            - "Commercial Coding Agents": ai/commercial-coding-agents.md
         - "Open WebUI": ai/open-webui.md
         - "Clarity Platform": ai/clarity.md
 
