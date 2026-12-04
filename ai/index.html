@@ -1790,15 +1790,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
-    Scope
+  <a href="#use-the-ycrc-hosted-model" class="md-nav__link">
+    Use the YCRC-hosted model
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation-guidance" class="md-nav__link">
-    Navigation guidance
+  <a href="#ai-coding-agents" class="md-nav__link">
+    AI coding agents
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-models-yourself" class="md-nav__link">
+    Run models yourself
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpus-and-scale" class="md-nav__link">
+    GPUs and scale
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closed-source-models" class="md-nav__link">
+    Closed-source models
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    Background
   </a>
   
 </li>
@@ -2899,15 +2927,43 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#scope" class="md-nav__link">
-    Scope
+  <a href="#use-the-ycrc-hosted-model" class="md-nav__link">
+    Use the YCRC-hosted model
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation-guidance" class="md-nav__link">
-    Navigation guidance
+  <a href="#ai-coding-agents" class="md-nav__link">
+    AI coding agents
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-models-yourself" class="md-nav__link">
+    Run models yourself
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpus-and-scale" class="md-nav__link">
+    GPUs and scale
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#closed-source-models" class="md-nav__link">
+    Closed-source models
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    Background
   </a>
   
 </li>
@@ -2930,44 +2986,38 @@
                 
                 
                 <h1 id="ai-at-the-yale-center-for-research-computing">AI at the Yale Center for Research Computing</h1>
-<p>This section documents supported workflows for running large language models and related AI tools on YCRC resources.</p>
-<p>This documentation builds on existing YCRC documentation, including:</p>
+<p>Guides for running large language models and other AI tools on YCRC resources. Pick the question closest to what you want to do.</p>
+<h2 id="use-the-ycrc-hosted-model">Use the YCRC-hosted model</h2>
 <ul>
-<li>Interactive and GUI interfaces: <a href="../clusters-at-yale/access/ood/">Open OnDemand Remote Desktop</a></li>
-<li>Resource Scheduling (Interactive and Batch): <a href="../clusters-at-yale/job-scheduling/">Slurm job scheduling</a></li>
-<li>Available Programs on YCRC systems: <a href="../applications/modules/">software modules</a></li>
-<li>Resource Monitoring for Users: <a href="../clusters-at-yale/job-scheduling/jobstats/">Jobstats</a></li>
+<li>
+<p><strong>I want a browser-based, chat-style interface</strong><br />
+  See <a href="open-webui/">Open WebUI on Bouchet</a> for a chat interface to the YCRC-hosted model that can look up your jobs and files, run code, and read uploaded documents.</p>
+</li>
+<li>
+<p><strong>I want to call an LLM from my own scripts or batch jobs, without setting up a model or requesting GPUs</strong><br />
+  See <a href="hosted-model-api/">Scripting with the YCRC-hosted model</a> for using the YCRC-hosted model with the OpenAI or Anthropic Python packages.</p>
+</li>
 </ul>
-<p>Most of these topics are covered in our Intro to HPC workshop and its <a href="https://www.youtube.com/watch?v=Wvao_o1ACBQ">training video</a>. New to Bouchet? The <a href="open-webui/#new-to-the-cluster">Open WebUI assistant</a> can also walk you through them on your own account.</p>
-<h2 id="scope">Scope</h2>
-<p>Covered workflows:</p>
+<h2 id="ai-coding-agents">AI coding agents</h2>
 <ul>
-<li>Open-source inference using Hugging Face and Ollama</li>
-<li>Interactive usage via OpenWebUI, Terminals, and Jupyter Lab</li>
-<li>Calling the YCRC-hosted model from your own scripts and batch jobs</li>
-<li>GPU monitoring using Jobstats</li>
-<li>Multi-GPU usage on a single node</li>
-<li>Yale-managed access to closed-source models via Clarity</li>
-<li>Local and commercial AI coding-agent workflows and security guidance</li>
-<li>Fast batch inference and model serving with vLLM</li>
-<li>Resource recommendations</li>
-<li>Free Resources for Massive Scale Workflows</li>
+<li>
+<p><strong>I want to use an AI coding agent</strong><br />
+  See <a href="aicodingtools/">AI Coding Agents</a> to choose between YCRC-hosted local inference and commercial coding agents and to review coding-agent risks.</p>
+</li>
+<li>
+<p><strong>I want my coding-agent prompts and code processing to stay local to YCRC</strong><br />
+  See <a href="local-coding-agents/">Local Coding Agents on Bouchet</a> for Pi, Copilot, Codex, and Claude interfaces backed by a YCRC-hosted model.</p>
+</li>
+<li>
+<p><strong>I want to use a commercial coding model</strong><br />
+  See <a href="commercial-coding-agents/">Commercial Coding Agents</a> for data-classification guidance and information about YCRC's Claude-only sandbox beta and planned Claude Enterprise service.</p>
+</li>
 </ul>
-<p>Future workflows:</p>
-<ul>
-<li>Retrieval-Augmented Generation (RAG)</li>
-<li>Fine-tuning and training</li>
-</ul>
-<h2 id="navigation-guidance">Navigation guidance</h2>
-<p>Use the pages below based on your workflow and questions:</p>
+<h2 id="run-models-yourself">Run models yourself</h2>
 <ul>
 <li>
 <p><strong>Where should my workflow run? What are some beginner tips about using LLMs on YCRC systems?</strong><br />
   See <a href="resources/">Available Resources and Recommendations</a> for guidance on clusters, GPU characteristics, and workflow placement.</p>
-</li>
-<li>
-<p><strong>Are my GPUs actually being used? Have I received an email from Jobstats about not using a GPU?</strong><br />
-  See <a href="gpu-jobstats/">GPU Monitoring with Jobstats</a> for how to validate GPU utilization and memory usage.</p>
 </li>
 <li>
 <p><strong>I want to use Ollama, the YCRC recommended tool for inference</strong><br />
@@ -2982,43 +3032,39 @@
   See <a href="huggingface/">Hugging Face</a> for supported environment setup and AI workflows.</p>
 </li>
 <li>
-<p><strong>I want to call an LLM from my own scripts or batch jobs, without setting up a model or requesting GPUs</strong><br />
-  See <a href="hosted-model-api/">Scripting with the YCRC-hosted model</a> for using the YCRC-hosted model with the OpenAI or Anthropic Python packages.</p>
-</li>
-<li>
 <p><strong>I want to run many prompts quickly or serve a model with an OpenAI-compatible API</strong><br />
   See <a href="vllm/">vLLM</a> for installation, batch inference, and serving a model in a Slurm job.</p>
+</li>
+</ul>
+<h2 id="gpus-and-scale">GPUs and scale</h2>
+<ul>
+<li>
+<p><strong>Are my GPUs actually being used? Have I received an email from Jobstats about not using a GPU?</strong><br />
+  See <a href="gpu-jobstats/">GPU Monitoring with Jobstats</a> for how to validate GPU utilization and memory usage.</p>
 </li>
 <li>
 <p><strong>I want to use multiple GPUs</strong><br />
   See <a href="miniconda-multigpu/">Multi-GPU Usage in Miniconda Environments</a> for instructions and common issues.</p>
 </li>
 <li>
-<p><strong>I need more GPUs than the H200s and other GPUs available on YCRC systems</strong>
-  See <a href="nairr/">National AI Research Resource</a> for information about national free resources (with an application submission) for AI-focused research or
-  research using AI tools.</p>
-</li>
-<li>
-<p><strong>I need access to closed-source models, but I want to make sure my data is secure (Claude, etc.)</strong><br />
-  See <a href="clarity/">Clarity API</a> for Yale-managed access and usage guidance.</p>
-</li>
-<li>
-<p><strong>I want to use an AI coding agent</strong><br />
-  See <a href="aicodingtools/">AI Coding Agents</a> to choose between YCRC-hosted local inference and commercial coding agents and to review coding-agent risks.</p>
-</li>
-<li>
-<p><strong>I want my coding-agent prompts and code processing to stay local to YCRC</strong><br />
-  See <a href="local-coding-agents/">Local Coding Agents on Bouchet</a> for Pi, Copilot, Codex, and Claude interfaces backed by a YCRC-hosted model.</p>
-</li>
-<li>
-<p><strong>I want to use a commercial coding model</strong><br />
-  See <a href="commercial-coding-agents/">Commercial Coding Agents</a> for data-classification guidance and information about YCRC's Claude-only sandbox beta and planned Claude Enterprise service.</p>
-</li>
-<li>
-<p><strong>I want a browser-based, chat-style interface</strong><br />
-  See <a href="open-webui/">Open WebUI on Bouchet</a> for a chat interface to the YCRC-hosted model that can look up your jobs and files, run code, and read uploaded documents.</p>
+<p><strong>I need more GPUs than the H200s and other GPUs available on YCRC systems</strong><br />
+  See <a href="nairr/">National AI Research Resource</a> for information about national free resources (with an application submission) for AI-focused research or research using AI tools.</p>
 </li>
 </ul>
+<h2 id="closed-source-models">Closed-source models</h2>
+<ul>
+<li><strong>I need access to closed-source models, but I want to make sure my data is secure (Claude, etc.)</strong><br />
+  See <a href="clarity/">Clarity API</a> for Yale-managed access and usage guidance.</li>
+</ul>
+<h2 id="background">Background</h2>
+<p>These guides build on existing YCRC documentation:</p>
+<ul>
+<li>Interactive and GUI interfaces: <a href="../clusters-at-yale/access/ood/">Open OnDemand Remote Desktop</a></li>
+<li>Resource Scheduling (Interactive and Batch): <a href="../clusters-at-yale/job-scheduling/">Slurm job scheduling</a></li>
+<li>Available Programs on YCRC systems: <a href="../applications/modules/">software modules</a></li>
+<li>Resource Monitoring for Users: <a href="../clusters-at-yale/job-scheduling/jobstats/">Jobstats</a></li>
+</ul>
+<p>Most of these topics are covered in our Intro to HPC workshop and its <a href="https://www.youtube.com/watch?v=Wvao_o1ACBQ">training video</a>. New to Bouchet? The <a href="open-webui/#new-to-the-cluster">Open WebUI assistant</a> can also walk you through them on your own account.</p>
 <!-- - **Something is not behaving as expected**  
   See [Troubleshooting and Best Practices](troubleshooting.md).-->
                 
@@ -3029,7 +3075,7 @@
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">November 30, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 4, 2026</span>
       
     
   </small>
