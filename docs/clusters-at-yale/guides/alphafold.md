@@ -21,7 +21,7 @@ AlphaFold 3 on the YCRC clusters has one especially significant difference from 
 the model parameter [Terms of Use](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md).
 BEFORE RUNNING, you must obtain your own copy of the parameters file (not all the datafiles).
 This requires registering with [Google](https://forms.gle/svvpY4u2jsHEwWYS6) and agreeing to the above terms of use.
-Once you have obtained your copy of the parameters, place the file in a "models" folder in your working folder.
+Once you have obtained your copy of the parameters, place the file (called "af3.bin.zst") in a "models" folder in your working folder.
 
 You will need an input sequence file in JSON format:
 ```
