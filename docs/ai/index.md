@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # AI at the Yale Center for Research Computing
 
 Guides for running large language models and other AI tools on YCRC resources. Pick the question closest to what you want to do.

@@ -196,13 +196,12 @@ nav:
                 - "Hosting a UCSC Track Hub": data/hosting-UCSC-trackhub.md
             - data/glossary.md
 
-    - "AI Coding Agents":
-        - "Overview": ai/aicodingtools.md
-        - "Local Coding Agents on Bouchet": ai/local-coding-agents.md
-        - "Commercial Coding Agents": ai/commercial-coding-agents.md
-
     - "AI & Machine Learning":
         - "AI & ML Overview": ai/index.md
+        - "AI Coding Agents":
+            - "Overview": ai/aicodingtools.md
+            - "Local Coding Agents on Bouchet": ai/local-coding-agents.md
+            - "Commercial Coding Agents": ai/commercial-coding-agents.md
         - "GPU monitoring and detection": ai/gpu-jobstats.md
         - "LLMs and GPU Availability": ai/resources.md
         - "Ollama": ai/ollama.md
