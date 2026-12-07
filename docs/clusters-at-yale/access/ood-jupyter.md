@@ -38,9 +38,6 @@ The `ycrc_default` conda environment will be automatically built when you select
 We recommend you use [miniconda](/clusters-at-yale/guides/conda) to manage your Jupyter environments.
 You can create Conda environments from the [Web Portal terminal interface](/clusters-at-yale/access/ood#terminal) or from a terminal-based login to the clusters. **Be sure to include the 'notebook' package** in your environment; this is required for your environment to work with our Jupyter app.
 
-!!! warning
-    Please do not use the '--prefix' option when creating your own jupyter/conda environment for OOD; you must use '-n/--name'. This guarantees that your conda environment is located in your home directory under '.conda/envs', which is required by our current OnDemand setup. (note, however, that this '.conda' folder, or 'envs' within it, **can** be a symlink pointing elsewhere)
-
 For example, if you want to create an environment with many commonly used scientific computing Python packages you would run:
 
 ``` bash
@@ -67,6 +64,13 @@ ycrc_conda_env.sh update
 Note that your conda environment **must** include `notebook` in its installed packages, using either the original `conda create` command or subsequently, with `conda activate <...>; conda install notebook` as above. Otherwise, the conda environment will fail inside of the OpenOndemand Jupyter instance.
 															    
 It is also important to run the `ycrc_conda_env.sh update` command above, followed by restarting the OOD web server. If you don't do this, your conda environment won't show up on the Jupyter drop-down menu list. *To update the list you must do these last two steps*.
+
+!!! note
+    Please do not use the '--prefix' option when creating your own jupyter/conda environment for OOD; you must use '-n/--name'. This guarantees that your conda environment is located in your home directory under '.conda/envs', which is required by our current OnDemand setup. (note, however, that this '.conda' folder, or 'envs' within it, **can** be a symlink pointing elsewhere)
+
+!!! note
+    Please be sure to use the Jupyter Ondemand drop-down menu to select your conda environment. If instead you try to select your conda environment **within** with Jupyter app with the `Kernel` menu -> `Change Kernel...`, you are likely to experience a kernel error.
+
 
 ## Command-Line Execution of Jupyter Notebooks
 
