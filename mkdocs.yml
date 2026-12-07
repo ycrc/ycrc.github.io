@@ -257,6 +257,7 @@ nav:
             - "Overview": resources/index.md
             - Tutorials:
                 - resources/intro_to_hpc_tutorial.md
+                - resources/agentic_ai_workshop.md
                 - resources/online-tutorials.md
                 - resources/yale_library.md
                 - resources/sw_carpentry.md
