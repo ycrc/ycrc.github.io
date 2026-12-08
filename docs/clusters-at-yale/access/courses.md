@@ -3,22 +3,26 @@
 The YCRC Bouchet cluster can be made available for Yale courses with a suitable computational component. The YCRC hosts over a dozen courses on the clusters every semester.
 
 !!! warning
-    All course allocations are temporary. All associated accounts and data will be removed one month after the last day of exams for that semester.
+    All course allocations are temporary. All associated accounts and data will be removed one month after the last day of exams for that semester. See [End of Semester Course Deletion](#end-of-semester-course-deletion).
 
 ## For Instructors
- If you are interested in using a YCRC cluster in your Yale course, please fill out the course account request form. If at all possible, please let us know of your interest in using a cluster at least two weeks prior to start of classes so we can plan accordingly, even if you have used the cluster in a previous semester.
+ If you are interested in using a YCRC cluster in your Yale course, please fill out the course account request form. If at all possible, please let us know at least two weeks prior to start of classes so we can plan accordingly, even if you have used the cluster in a previous semester.
 
 [Submit Course Account Request](https://research.computing.yale.edu/course-request){ .md-button }
 
 ## Course ID
 
-Your course will be given a specific `courseid` based on the Yale course catalog number. This `courseid` will be used in the course account names and web portal.
+Your course will be given a specific `courseid` based on the Yale course catalog number. This `courseid` is used in the course account names and in the web portal URL.
 
 ## Course Accounts
 
-All members of a course, including the instructor and TFs will be given temporary course accounts. These accounts take the form of `courseid_netid`. Course accounts are distinct from any research accounts a course member may already have. As with all cluster access, you must be on the [VPN](/clusters-at-yale/access/vpn/) to access the web portal if you are off campus.
+All members of a course, including the instructor and TFs, will be given temporary course accounts. These accounts take the form of `courseid_netid`. Course accounts are separate from any research accounts a course member may already have. As with all cluster access, you must be on the [VPN](/clusters-at-yale/access/vpn/) to access the web portal if you are off campus.
 
 All course-related accounts are subject to [the same policies and expectations as standard accounts](/clusters-at-yale/access/accounts/) and [Rules of Behavior](https://docs.ycrc.yale.edu/clusters/bouchet-rob/).
+
+!!! info "New to HPC?"
+    Are you new to HPC clusters? Or used one before but new to Yale's systems? We encourage you to watch our [Introduction to HPC workshop](https://www.youtube.com/watch?v=Wvao_o1ACBQ).
+    On Bouchet, you can also get a guided, hands-on introduction from our [Open WebUI assistant](../../ai/open-webui.md#new-to-the-cluster).
 
 ### Course-specific Web Portal
 
@@ -28,11 +32,7 @@ Your course also has a course-specific web portal, based on [Open OnDemand](/clu
 courseid.ycrc.yale.edu
 ```
 
-Please authenticate using your standard NetID (without the courseid prefix) and password. 
-
-!!! info "New to HPC?"
-    Are you new to HPC clusters? Or used one before but new to Yale's systems? We encourage you to watch our [Introduction to HPC workshop](https://www.youtube.com/watch?v=Wvao_o1ACBQ).
-    On Bouchet, you can also get a guided, hands-on introduction from our [Open WebUI assistant](../../ai/open-webui.md#new-to-the-cluster).
+Please authenticate using your standard NetID (without the `courseid_` prefix) and password. 
 
 ### SSH Access
 
@@ -42,14 +42,26 @@ To access your course account via terminal and [`ssh` authentication](https://do
 ssh courseid_netid@bouchet.ycrc.yale.edu
 ```
 
-If you already have a permanent researcher account (one that is just your NetID) on one of the clusters, the course account will already be setup with any ssh keys previously uploaded to your researcher account. To add a new key, [upload your new key](https://sshkeys.ycrc.yale.edu/) and it will be delivered to all of your accounts within a few minutes.
+If you already have a researcher account (one that is just your NetID) on one of the clusters, the course account will already be setup with any ssh keys previously uploaded to your researcher account. To add a new key, [upload your new key](https://sshkeys.ycrc.yale.edu/) and it will be delivered to all of your accounts within a few minutes.
 
 
 ## Course Storage
 
-Courses on the YCRC clusters are typically granted a standard 4TiB project quota and 10TiB of scratch storage, along with 125GiB home directory for each course member. If the course needs additional storage beyond the default 4TiB, please contact us at research.computing@yale.edu.
+Each course is typically granted:
+ 
+| Storage   | Quota                  |
+|-----------|------------------------|
+| Project   | 4 TiB (shared)         |
+| Scratch   | 10 TiB (shared)        |
+| Home      | 125 GiB per member     |
 
-See our [cluster storage documentation](https://docs.ycrc.yale.edu/data/hpc-storage/) for details about the different classifications of storage.
+Each course's project directory includes a shared directory that instructors and TFs can use to share materials with the whole class:
+
+```
+/nfs/roberts/project/<courseid>/shared
+```
+
+If your course needs more than the default 4 TiB of project storage, please contact us at research.computing@yale.edu. See our [cluster storage documentation](https://docs.ycrc.yale.edu/data/hpc-storage/) for details about the different classifications of storage.
 
 
 ## Partitions for Courses
@@ -60,11 +72,10 @@ Please use the `education` and `education_gpu` partitions whenever you can. If y
 
 ### Hardware
 
-!!! note "Note"
-    The maximum time limit for Open OnDemand sessions (Jupyter, RStudio) in the `education` and `education_gpu` partitions is 6 hours. If your session needs to run longer than 6 hours, please have your instructor or TF contact us.
-
-
 --8<-- "snippets/education_partitions.md"
+
+!!! note "6-hour limit for Open OnDemand sessions"
+    Open OnDemand sessions in the `education` and `education_gpu` partitions are limited to 6 hours. If you need longer sessions, please have your instructor or TF contact us.
 
 ### Interactive Jobs
 
@@ -96,6 +107,14 @@ or if you need to request a GPU
 
 In any of the app submission forms, select the correct partition name into the "Partition" field.
 
+
+## AI Tools & Coding Agents
+ 
+!!! warning "Do not run coding agents on login nodes"
+    Login nodes are shared by everyone on the cluster and are meant only for light tasks like editing files and submitting jobs. Please run coding agents and other AI tools inside a compute job instead.
+
+For guidance on using AI tools on the cluster, see our [AI documentation](https://docs.ycrc.yale.edu/ai/).
+
 ## Cluster Maintenance
 
 Bouchet undergoes regularly scheduled maintenance four times a year. The maintenance schedule is published [here](https://research.computing.yale.edu/system-status).
@@ -108,35 +127,37 @@ As mentioned above, all course allocations are temporary. All associated account
 
 A reminder of the removal will be sent to the instructor to see if it needs to be delayed for any incompletes (for example). **Students will not receive a reminder.** Instructors, if you would like to retain course materials for future semesters, please submit a request to research.computing@yale.edu to have the materials stored in our course repository. 
 
-### Transfer Data to Research Account
-
-If you have a research account on one of our clusters and would like to transfer data from your course account to it, please [contact us](/#get-help) for assistance.
-
 ## Frequently Asked Questions
 
-- **Which partition should I use for my course work?**  
-  Use the `education` partition for CPU workloads and `education_gpu` for GPU workloads whenever possible. These partitions are intended for course use and generally provide more resources that are readily available to students. Course members may also use public partitions such as `day` and `gpu_devel` when needed.
+!!! tip "Getting help"
+    When contacting us, note that we respond during business hours, **Monday–Friday, 9 a.m.–5 p.m.** For questions about assignments, course content, or your code, please contact your instructor or TF first.
 
-- **Why does my Jupyter or RStudio session not start in the `education` partition?**  
-  The partition may be busy, or one or more compute nodes may be unavailable. If your session still has not started after 5 minutes, you can try the public `day` partition. **Submitting multiple sessions will not help your session start sooner and may increase overall wait times for all the course members.**
+### Partitions & Sessions
+ 
+??? question "Which partition should I use for my course work?"
+    Use `education` for CPU workloads and `education_gpu` for GPU workloads whenever possible. These partitions are intended for course use and generally have resources readily available to students. Course members may also use public partitions when needed.
+ 
+??? question "Why is my Jupyter or RStudio session taking a while to start in the education partition?" 
+    This is usually not caused by a lack of resources. When the education nodes are idle, other users' scavenge jobs may run on them. When you request a session, those jobs must be preempted before yours can start, so a wait of up to about 5 minutes is normal when the partition is busy. **Submitting multiple sessions will not help your session start sooner and may increase wait times for everyone in the course.** Please also delete sessions you're no longer using.
 
-- **I’m getting `Error – failed to map user (NetID)`**  
-  Make sure you are using your course-specific URL, such as `coursename.ycrc.yale.edu`. If you still get this error, it usually means that you have not been added to the course account. Please contact your instructor or TA and ask them to reach out to us so we can add you to the course.
-
-- **My Jupyter Kernel keeps restarting or shutting down
-  Your session most likely ran out of memory (RAM). Try increasing `Memory per CPU core in GiB` before launching your session.
-
-- **My session is running, but I’m unable to load the RStudio interface**   
-  Please try the troubleshooting steps [here](https://docs.ycrc.yale.edu/clusters-at-yale/access/ood-rstudio/#troubleshoot-rstudio-server-app-does-not-respond). If this does not resolve the issue, please [contact us](/#get-help) for assistance. We respond during business hours, Monday through Friday, 9 a.m.–5 p.m.
-
-- **My session is running, but I’m unable to load the JupyterLab interface**       
-  Please [contact us](/#get-help) for assistance. We respond during business hours, Monday through Friday, 9 a.m.–5 p.m.
-
-- **I’m getting `This website is under heavy load (queue full)` or `Proxy error`**  
-  Please [contact us](/#get-help) for assistance. We respond during business hours, Monday through Friday, 9 a.m.–5 p.m.
-
-- **I have a question about an assignment or coursework, or I need help troubleshooting my code**  
-  Please contact your instructor or TA first. They are the best resource for questions about assignments, course content, and troubleshooting course-specific code.
-
-- **Can I use my course account for research or personal projects?**  
-  No. Course accounts are temporary and intended for coursework only. Students will not receive a reminder before their course accounts are removed.
+??? question "My Jupyter kernel keeps restarting or shutting down"
+    Your session most likely ran out of memory (RAM). Increase **Memory per CPU core in GiB** before launching your session.
+ 
+### Errors & Connection Issues
+ 
+??? question "I'm getting `Error – failed to map user (NetID)`"
+    Make sure you are using your course-specific URL (e.g., `courseid.ycrc.yale.edu`). If the error persists, you probably haven't been added to the course account yet. Ask your instructor or TF to contact us so we can add you.
+ 
+??? question "My session is running, but the RStudio interface won't load"
+    Try the [RStudio troubleshooting steps](https://docs.ycrc.yale.edu/clusters-at-yale/access/ood-rstudio/#troubleshoot-rstudio-server-app-does-not-respond). If that doesn't help, please [contact us](/#get-help).
+ 
+??? question "My session is running, but the JupyterLab interface won't load"
+    Please [contact us](/#get-help).
+ 
+??? question "I'm getting `This website is under heavy load (queue full)` or `Proxy error`"
+    Please [contact us](/#get-help).
+ 
+### Accounts & Coursework
+ 
+??? question "Can I use my course account for research or personal projects?"
+    No. Course accounts are temporary and intended for coursework only. They are removed after the semester, and students will not receive a reminder beforehand.
