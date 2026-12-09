@@ -59,7 +59,7 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
     |---|---|---|---|---|
-    |2|8358|64|983|icelake, avx512, 8358, nogpu, bigtmp, common|
+    |1|8358|64|983|icelake, avx512, 8358, nogpu, bigtmp, common|
 
 === "week"
 
@@ -91,11 +91,41 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
     |---|---|---|---|---|
-    |14|8358|64|983|icelake, avx512, 8358, nogpu, bigtmp, common|
+    |12|8358|64|983|icelake, avx512, 8358, nogpu, bigtmp, common|
+
+=== "long"
+
+    Use the long partition for jobs that need a longer runtime than week allows.
+
+    **Request Defaults**
+
+    Unless specified, your jobs will run with the following options to `salloc` and `sbatch` options for this partition.
+
+    ``` text
+    --time=7-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
+    ```
+
+    **Job Limits**
+
+    Jobs submitted to the long partition are subject to the following limits:
+
+    |Limit|Value|
+    |---|---|
+    |Maximum job time limit|`28-00:00:00`|
+    |Maximum CPUs per group|`40`|
+    |Maximum CPUs per user|`36`|
+
+    **Available Compute Nodes**
+
+    Requests for `--cpus-per-task` and `--mem` can't exceed what is available on a single compute node.
+
+    |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
+    |---|---|---|---|---|
+    |2|8358|64|983|icelake, avx512, 8358, nogpu, bigtmp, common|
 
 === "gpu"
 
-    Use the gpu partition for jobs that make use of GPUs. You must [request GPUs explicitly](/clusters-at-yale/job-scheduling/resource-requests/#request-gpus) with the `--gpus` option in order to use them. For example, `--gpus=gtx1080ti:2` would request 2 GeForce GTX 1080Ti GPUs per node.
+    Use the gpu partition for jobs that make use of GPUs. You must [request GPUs explicitly](/clusters-at-yale/job-scheduling/resource-requests/#request-gpus) with the `--gpus` option in order to use them. For example, `--gpus=a5000:2` would request 2 NVIDIA RTX A5000 GPUs per node.
 
     **Request Defaults**
 
@@ -123,8 +153,8 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
     |---|---|---|---|---|---|---|---|
-    |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g|
+    |1|8358|64|984|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
 
 === "gpu_devel"
 
@@ -157,7 +187,7 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
     |---|---|---|---|---|---|---|---|
-    |1|8358|64|984|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
+    |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
 
 === "scavenge"
 
@@ -190,25 +220,21 @@
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
     |---|---|---|---|---|---|---|---|
     |48|8362|64|479||||icelake, avx512, 8362, nogpu, standard, pi|
-    |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
-    |5|6326|32|206|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, common|
+    |7|6326|32|206|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, common|
+    |4|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
+    |1|8358|64|1007|l40s|8|48|icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s, |
     |2|6326|32|984|a100|4|80|icelake, avx512, 6326, doubleprecision, pi, a100, a100-80g|
     |40|8358|64|983||||icelake, avx512, 8358, nogpu, bigtmp, common|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g|
     |1|8358|64|984|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
+    |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
     |4|6346|32|1991||||icelake, avx512, 6346, nogpu, pi|
-    |4|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
-    |1|8358|64|1007|l40s|8|48|icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s, |
-    |4|6346|32|3960||||icelake, avx512, 6346, nogpu, bigtmp, common|
     |39|6240|36|180||||cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi|
     |1|6240|36|163||||cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi|
-    |3|6240|36|1486||||cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest|
     |1|6240|36|352|v100|4|16|cascadelake, avx512, 6240, pi, oldest, v100|
-    |1|6132|28|730||||skylake, avx512, 6132, nogpu, standard, bigtmp, pi|
-    |2|6132|28|163||||skylake, avx512, 6132, nogpu, standard, bigtmp, pi|
-    |2|5122|8|163|rtx2080|4|8|skylake, avx512, 5122, singleprecision, pi, rtx2080|
+    |3|6240|36|1486||||cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest|
 
 === "scavenge_gpu"
 
@@ -240,17 +266,16 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
     |---|---|---|---|---|---|---|---|
-    |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
-    |5|6326|32|206|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, common|
+    |7|6326|32|206|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, common|
+    |5|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
+    |1|8358|64|1007|l40s|8|48|icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s, |
     |2|6326|32|984|a100|4|80|icelake, avx512, 6326, doubleprecision, pi, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a100, a100-80g|
     |1|8358|64|983|a100|4|80|icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g|
     |1|8358|64|984|a100|4|80|icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g|
-    |4|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
-    |1|8358|64|1007|l40s|8|48|icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s, |
+    |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
     |1|6240|36|352|v100|4|16|cascadelake, avx512, 6240, pi, oldest, v100|
-    |2|5122|8|163|rtx2080|4|8|skylake, avx512, 5122, singleprecision, pi, rtx2080|
 
 ### Private Partitions
 With few exceptions, jobs submitted to private partitions are not considered when calculating your group's [Fairshare](/clusters-at-yale/job-scheduling/fairshare/).
@@ -314,35 +339,8 @@ With few exceptions, jobs submitted to private partitions are not considered whe
         |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
         |---|---|---|---|---|---|---|---|
         |1|6240|36|163||||cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi|
-        |1|6240|36|1486||||cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest|
         |1|6240|36|352|v100|4|16|cascadelake, avx512, 6240, pi, oldest, v100|
-
-    === "pi_gerstein"
-
-        **Request Defaults**
-
-        Unless specified, your jobs will run with the following options to `salloc` and `sbatch` options for this partition.
-
-        ``` text
-        --time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-        ```
-
-        **Job Limits**
-
-        Jobs submitted to the pi_gerstein partition are subject to the following limits:
-
-        |Limit|Value|
-        |---|---|
-        |Maximum job time limit|`7-00:00:00`|
-
-        **Available Compute Nodes**
-
-        Requests for `--cpus-per-task` and `--mem` can't exceed what is available on a single compute node.
-
-        |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
-        |---|---|---|---|---|
-        |1|6132|28|730|skylake, avx512, 6132, nogpu, standard, bigtmp, pi|
-        |2|6132|28|163|skylake, avx512, 6132, nogpu, standard, bigtmp, pi|
+        |1|6240|36|1486||||cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest|
 
     === "pi_gerstein_gpu"
 
@@ -399,7 +397,7 @@ With few exceptions, jobs submitted to private partitions are not considered whe
         |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
         |---|---|---|---|---|---|---|---|
         |2|6326|32|984|a100|4|80|icelake, avx512, 6326, doubleprecision, pi, a100, a100-80g|
-        |39|6240|36|180||||cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi|
+        |40|6240|36|180||||cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi|
 
     === "pi_hall_bigmem"
 
@@ -443,7 +441,7 @@ With few exceptions, jobs submitted to private partitions are not considered whe
 
         |Limit|Value|
         |---|---|
-        |Maximum job time limit|`7-00:00:00`|
+        |Maximum job time limit|`14-00:00:00`|
 
         **Available Compute Nodes**
 
@@ -505,7 +503,7 @@ With few exceptions, jobs submitted to private partitions are not considered whe
 
         |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
         |---|---|---|---|---|---|---|---|
-        |2|5122|8|163|rtx2080|4|8|skylake, avx512, 5122, singleprecision, pi, rtx2080|
+        |1|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
 
     === "pi_sestan"
 
@@ -585,13 +583,12 @@ With few exceptions, jobs submitted to private partitions are not considered whe
 
         |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
         |---|---|---|---|---|---|---|---|
-        |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
         |4|6326|32|479|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
         |1|8358|64|1007|l40s|8|48|icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s, |
+        |1|8358|64|1007|a5000|8|24|icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000|
 
 ### YCGA Partitions
-The following partitions are intended for projects related to the [Yale Center for 
-Genome Analysis](http://ycga.yale.edu/). Please do not use these partitions for other projects. Access is granted on a group basis. If you need access to these partitions, please [contact us](/#get-help) to get approved and added.
+The following partitions are intended for projects related to the [Yale Center for Genome Analysis](http://ycga.yale.edu/). Please do not use these partitions for other projects. Access is granted on a group basis. If you need access to these partitions, please [contact us](/#get-help) to get approved and added.
 
 ??? summary "YCGA Partitions (click to expand)"
     === "ycga"
@@ -610,7 +607,7 @@ Genome Analysis](http://ycga.yale.edu/). Please do not use these partitions for 
 
         |Limit|Value|
         |---|---|
-        |Maximum job time limit|`2-00:00:00`|
+        |Maximum job time limit|`3-00:00:00`|
         |Maximum CPUs per group|`1024`|
         |Maximum memory per group|`3934G`|
         |Maximum CPUs per user|`256`|
@@ -689,8 +686,8 @@ Genome Analysis](http://ycga.yale.edu/). Please do not use these partitions for 
         |Maximum job time limit|`14-00:00:00`|
         |Maximum CPUs per group|`64`|
         |Maximum memory per group|`479G`|
-        |Maximum CPUs per user|`32`|
-        |Maximum memory per user|`239G`|
+        |Maximum CPUs per user|`64`|
+        |Maximum memory per user|`479G`|
 
         **Available Compute Nodes**
 
