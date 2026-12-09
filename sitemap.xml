@@ -576,12 +576,12 @@
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://docs.ycrc.yale.edu/data/Ark/</loc>
+         <loc>https://docs.ycrc.yale.edu/data/archive/</loc>
          <lastmod>2026-12-09</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://docs.ycrc.yale.edu/data/archive/</loc>
+         <loc>https://docs.ycrc.yale.edu/data/ark/</loc>
          <lastmod>2026-12-09</lastmod>
          <changefreq>daily</changefreq>
     </url>
