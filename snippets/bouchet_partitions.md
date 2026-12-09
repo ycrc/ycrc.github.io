@@ -480,7 +480,7 @@
     |12|cpugen:icelake|32|240|a5000|4|24|cpugen:icelake, cpumodel:6326, common:yes, gpu:a5000|
 
 ### Private Partitions
-With few exceptions, jobs submitted to private partitions are not considered when calculating your group's [Fairshare](/clusters-at-yale/job-scheduling/fairshare/). Your group can purchase additional hardware for private use, which we will make available as a `pi_groupname` partition. These nodes are purchased by you, but supported and administered by us. After vendor support expires, we retire compute nodes. Compute nodes can range from $10K to upwards of $50K depending on your requirements. If you are interested in purchasing nodes for your group, please [contact us](/#get-help).
+With few exceptions, jobs submitted to private partitions are not considered when calculating your group's [Fairshare](/clusters-at-yale/job-scheduling/fairshare/).
 
 ??? summary "PI Partitions (click to expand)"
     === "pi_co54"
