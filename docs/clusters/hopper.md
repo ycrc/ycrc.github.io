@@ -262,7 +262,7 @@ See [Purchased Storage rates](/clusters/hopper/#additional-storage) above for de
 For information on data recovery, see the [Backups and Snapshots](/data/backups) documentation.
 
 !!! Warning
-    Files stored in `scratch` are purged if they are older than 60 days. You will receive an email alert one week before they are deleted. Artificial extension of scratch file expiration is forbidden without explicit approval from the YCRC. Please [purchase storage](/data/hpc-storage/#request-additional-storage) if you need additional longer term storage.
+    Files stored in `scratch` are purged if they are older than 60 days. Artificial extension of scratch file expiration is forbidden without explicit approval from the YCRC. Please [purchase storage](/data/hpc-storage/#request-additional-storage) if you need additional longer term storage.
 
 |Fileset       | Root Directory                              | Storage          | File Count | Backups | Snapshots | Notes |
 |--------------|---------------------------------------------|------------------|------------|---------|-----------|-------|
