@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://docs.ycrc.yale.edu/clusters/mccleary/">
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.3.0, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.3.1, mkdocs-material-7.3.6">
     
     
       
@@ -6922,7 +6922,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </div>
 <h3 id="public-partitions">Public Partitions</h3>
 <p>See each tab below for more information about the available common use partitions.</p>
-<div class="tabbed-set" data-tabs="2:7"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">day</label><div class="tabbed-content">
+<div class="tabbed-set" data-tabs="2:8"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">day</label><div class="tabbed-content">
 <p>Use the day partition for most batch jobs. This is the default if you don't specify one with <code>--partition</code>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7031,7 +7031,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>2</td>
+<td>1</td>
 <td>8358</td>
 <td>64</td>
 <td>983</td>
@@ -7092,7 +7092,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>14</td>
+<td>12</td>
 <td>8358</td>
 <td>64</td>
 <td>983</td>
@@ -7101,8 +7101,61 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><label for="__tabbed_2_4">gpu</label><div class="tabbed-content">
-<p>Use the gpu partition for jobs that make use of GPUs. You must <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus">request GPUs explicitly</a> with the <code>--gpus</code> option in order to use them. For example, <code>--gpus=gtx1080ti:2</code> would request 2 GeForce GTX 1080Ti GPUs per node.</p>
+<input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><label for="__tabbed_2_4">long</label><div class="tabbed-content">
+<p>Use the long partition for jobs that need a longer runtime than week allows.</p>
+<p><strong>Request Defaults</strong></p>
+<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
+<div class="highlight"><pre><span></span><code>--time=7-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
+</code></pre></div>
+<p><strong>Job Limits</strong></p>
+<p>Jobs submitted to the long partition are subject to the following limits:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximum job time limit</td>
+<td><code>28-00:00:00</code></td>
+</tr>
+<tr>
+<td>Maximum CPUs per group</td>
+<td><code>40</code></td>
+</tr>
+<tr>
+<td>Maximum CPUs per user</td>
+<td><code>36</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Available Compute Nodes</strong></p>
+<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th>CPU Type</th>
+<th>CPUs/Node</th>
+<th>Memory/Node (GiB)</th>
+<th>Node Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>8358</td>
+<td>64</td>
+<td>983</td>
+<td>icelake, avx512, 8358, nogpu, bigtmp, common</td>
+</tr>
+</tbody>
+</table>
+</div>
+<input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><label for="__tabbed_2_5">gpu</label><div class="tabbed-content">
+<p>Use the gpu partition for jobs that make use of GPUs. You must <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus">request GPUs explicitly</a> with the <code>--gpus</code> option in order to use them. For example, <code>--gpus=a5000:2</code> would request 2 NVIDIA RTX A5000 GPUs per node.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -7159,22 +7212,22 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>a100</td>
 <td>4</td>
 <td>80</td>
-<td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
+<td>icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g</td>
 </tr>
 <tr>
 <td>1</td>
 <td>8358</td>
 <td>64</td>
-<td>983</td>
+<td>984</td>
 <td>a100</td>
 <td>4</td>
 <td>80</td>
-<td>icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g</td>
+<td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
 </tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><label for="__tabbed_2_5">gpu_devel</label><div class="tabbed-content">
+<input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><label for="__tabbed_2_6">gpu_devel</label><div class="tabbed-content">
 <p>Use the gpu_devel partition to debug jobs that make use of GPUs, or to develop GPU-enabled code.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7232,7 +7285,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>1</td>
 <td>8358</td>
 <td>64</td>
-<td>984</td>
+<td>983</td>
 <td>a100</td>
 <td>4</td>
 <td>80</td>
@@ -7241,7 +7294,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><label for="__tabbed_2_6">scavenge</label><div class="tabbed-content">
+<input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><label for="__tabbed_2_7">scavenge</label><div class="tabbed-content">
 <p>Use the scavenge partition to run preemptable jobs on more resources than normally allowed. For more information about scavenge, see the <a href="/clusters-at-yale/job-scheduling/scavenge">Scavenge documentation</a>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7302,17 +7355,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8362, nogpu, standard, pi</td>
 </tr>
 <tr>
-<td>1</td>
-<td>8358</td>
-<td>64</td>
-<td>1007</td>
-<td>a5000</td>
-<td>8</td>
-<td>24</td>
-<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
-</tr>
-<tr>
-<td>5</td>
+<td>7</td>
 <td>6326</td>
 <td>32</td>
 <td>206</td>
@@ -7320,6 +7363,26 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>4</td>
 <td>24</td>
 <td>icelake, avx512, 6326, doubleprecision, a5000, common</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6326</td>
+<td>32</td>
+<td>479</td>
+<td>a5000</td>
+<td>4</td>
+<td>24</td>
+<td>icelake, avx512, 6326, doubleprecision, a5000, pi</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8358</td>
+<td>64</td>
+<td>1007</td>
+<td>l40s</td>
+<td>8</td>
+<td>48</td>
+<td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
 </tr>
 <tr>
 <td>2</td>
@@ -7382,6 +7445,16 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
 </tr>
 <tr>
+<td>1</td>
+<td>8358</td>
+<td>64</td>
+<td>1007</td>
+<td>a5000</td>
+<td>8</td>
+<td>24</td>
+<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
+</tr>
+<tr>
 <td>4</td>
 <td>6346</td>
 <td>32</td>
@@ -7390,36 +7463,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td></td>
 <td></td>
 <td>icelake, avx512, 6346, nogpu, pi</td>
-</tr>
-<tr>
-<td>4</td>
-<td>6326</td>
-<td>32</td>
-<td>479</td>
-<td>a5000</td>
-<td>4</td>
-<td>24</td>
-<td>icelake, avx512, 6326, doubleprecision, a5000, pi</td>
-</tr>
-<tr>
-<td>1</td>
-<td>8358</td>
-<td>64</td>
-<td>1007</td>
-<td>l40s</td>
-<td>8</td>
-<td>48</td>
-<td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
-</tr>
-<tr>
-<td>4</td>
-<td>6346</td>
-<td>32</td>
-<td>3960</td>
-<td></td>
-<td></td>
-<td></td>
-<td>icelake, avx512, 6346, nogpu, bigtmp, common</td>
 </tr>
 <tr>
 <td>39</td>
@@ -7442,16 +7485,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
 </tr>
 <tr>
-<td>3</td>
-<td>6240</td>
-<td>36</td>
-<td>1486</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
-</tr>
-<tr>
 <td>1</td>
 <td>6240</td>
 <td>36</td>
@@ -7462,39 +7495,19 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>cascadelake, avx512, 6240, pi, oldest, v100</td>
 </tr>
 <tr>
-<td>1</td>
-<td>6132</td>
-<td>28</td>
-<td>730</td>
+<td>3</td>
+<td>6240</td>
+<td>36</td>
+<td>1486</td>
 <td></td>
 <td></td>
 <td></td>
-<td>skylake, avx512, 6132, nogpu, standard, bigtmp, pi</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6132</td>
-<td>28</td>
-<td>163</td>
-<td></td>
-<td></td>
-<td></td>
-<td>skylake, avx512, 6132, nogpu, standard, bigtmp, pi</td>
-</tr>
-<tr>
-<td>2</td>
-<td>5122</td>
-<td>8</td>
-<td>163</td>
-<td>rtx2080</td>
-<td>4</td>
-<td>8</td>
-<td>skylake, avx512, 5122, singleprecision, pi, rtx2080</td>
+<td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
 </tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><label for="__tabbed_2_7">scavenge_gpu</label><div class="tabbed-content">
+<input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><label for="__tabbed_2_8">scavenge_gpu</label><div class="tabbed-content">
 <p>Use the scavenge_gpu partition to run preemptable jobs on more GPU resources than normally allowed. For more information about scavenge, see the <a href="/clusters-at-yale/job-scheduling/scavenge">Scavenge documentation</a>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7545,17 +7558,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>8358</td>
-<td>64</td>
-<td>1007</td>
-<td>a5000</td>
-<td>8</td>
-<td>24</td>
-<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
-</tr>
-<tr>
-<td>5</td>
+<td>7</td>
 <td>6326</td>
 <td>32</td>
 <td>206</td>
@@ -7563,6 +7566,26 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>4</td>
 <td>24</td>
 <td>icelake, avx512, 6326, doubleprecision, a5000, common</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6326</td>
+<td>32</td>
+<td>479</td>
+<td>a5000</td>
+<td>4</td>
+<td>24</td>
+<td>icelake, avx512, 6326, doubleprecision, a5000, pi</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8358</td>
+<td>64</td>
+<td>1007</td>
+<td>l40s</td>
+<td>8</td>
+<td>48</td>
+<td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
 </tr>
 <tr>
 <td>2</td>
@@ -7615,24 +7638,14 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
 </tr>
 <tr>
-<td>4</td>
-<td>6326</td>
-<td>32</td>
-<td>479</td>
-<td>a5000</td>
-<td>4</td>
-<td>24</td>
-<td>icelake, avx512, 6326, doubleprecision, a5000, pi</td>
-</tr>
-<tr>
 <td>1</td>
 <td>8358</td>
 <td>64</td>
 <td>1007</td>
-<td>l40s</td>
+<td>a5000</td>
 <td>8</td>
-<td>48</td>
-<td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
+<td>24</td>
+<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
 </tr>
 <tr>
 <td>1</td>
@@ -7644,16 +7657,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>16</td>
 <td>cascadelake, avx512, 6240, pi, oldest, v100</td>
 </tr>
-<tr>
-<td>2</td>
-<td>5122</td>
-<td>8</td>
-<td>163</td>
-<td>rtx2080</td>
-<td>4</td>
-<td>8</td>
-<td>skylake, avx512, 5122, singleprecision, pi, rtx2080</td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -7662,7 +7665,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <p>With few exceptions, jobs submitted to private partitions are not considered when calculating your group's <a href="/clusters-at-yale/job-scheduling/fairshare/">Fairshare</a>.</p>
 <details class="summary">
 <summary>PI Partitions (click to expand)</summary>
-<div class="tabbed-set" data-tabs="3:12"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><label for="__tabbed_3_1">pi_cryoem</label><div class="tabbed-content">
+<div class="tabbed-set" data-tabs="3:11"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><label for="__tabbed_3_1">pi_cryoem</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=1-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -7783,77 +7786,26 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>1</td>
 <td>6240</td>
 <td>36</td>
-<td>1486</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
 <td>352</td>
 <td>v100</td>
 <td>4</td>
 <td>16</td>
 <td>cascadelake, avx512, 6240, pi, oldest, v100</td>
 </tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><label for="__tabbed_3_3">pi_gerstein</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_gerstein partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>1</td>
-<td>6132</td>
-<td>28</td>
-<td>730</td>
-<td>skylake, avx512, 6132, nogpu, standard, bigtmp, pi</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6132</td>
-<td>28</td>
-<td>163</td>
-<td>skylake, avx512, 6132, nogpu, standard, bigtmp, pi</td>
+<td>6240</td>
+<td>36</td>
+<td>1486</td>
+<td></td>
+<td></td>
+<td></td>
+<td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
 </tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><label for="__tabbed_3_4">pi_gerstein_gpu</label><div class="tabbed-content">
+<input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><label for="__tabbed_3_3">pi_gerstein_gpu</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -7907,7 +7859,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><label for="__tabbed_3_5">pi_hall</label><div class="tabbed-content">
+<input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><label for="__tabbed_3_4">pi_hall</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -7959,7 +7911,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 6326, doubleprecision, pi, a100, a100-80g</td>
 </tr>
 <tr>
-<td>39</td>
+<td>40</td>
 <td>6240</td>
 <td>36</td>
 <td>180</td>
@@ -7971,7 +7923,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_6" name="__tabbed_3" type="radio" /><label for="__tabbed_3_6">pi_hall_bigmem</label><div class="tabbed-content">
+<input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><label for="__tabbed_3_5">pi_hall_bigmem</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8015,7 +7967,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_7" name="__tabbed_3" type="radio" /><label for="__tabbed_3_7">pi_jetz</label><div class="tabbed-content">
+<input id="__tabbed_3_6" name="__tabbed_3" type="radio" /><label for="__tabbed_3_6">pi_jetz</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8032,7 +7984,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <tbody>
 <tr>
 <td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
+<td><code>14-00:00:00</code></td>
 </tr>
 </tbody>
 </table>
@@ -8059,7 +8011,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_8" name="__tabbed_3" type="radio" /><label for="__tabbed_3_8">pi_ohern</label><div class="tabbed-content">
+<input id="__tabbed_3_7" name="__tabbed_3" type="radio" /><label for="__tabbed_3_7">pi_ohern</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8103,7 +8055,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_9" name="__tabbed_3" type="radio" /><label for="__tabbed_3_9">pi_reinisch</label><div class="tabbed-content">
+<input id="__tabbed_3_8" name="__tabbed_3" type="radio" /><label for="__tabbed_3_8">pi_reinisch</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8145,19 +8097,19 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>2</td>
-<td>5122</td>
-<td>8</td>
-<td>163</td>
-<td>rtx2080</td>
+<td>1</td>
+<td>6326</td>
+<td>32</td>
+<td>479</td>
+<td>a5000</td>
 <td>4</td>
-<td>8</td>
-<td>skylake, avx512, 5122, singleprecision, pi, rtx2080</td>
+<td>24</td>
+<td>icelake, avx512, 6326, doubleprecision, a5000, pi</td>
 </tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_10" name="__tabbed_3" type="radio" /><label for="__tabbed_3_10">pi_sestan</label><div class="tabbed-content">
+<input id="__tabbed_3_9" name="__tabbed_3" type="radio" /><label for="__tabbed_3_9">pi_sestan</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8201,7 +8153,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_11" name="__tabbed_3" type="radio" /><label for="__tabbed_3_11">pi_tsang</label><div class="tabbed-content">
+<input id="__tabbed_3_10" name="__tabbed_3" type="radio" /><label for="__tabbed_3_10">pi_tsang</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8245,7 +8197,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_12" name="__tabbed_3" type="radio" /><label for="__tabbed_3_12">pi_yong_xiong</label><div class="tabbed-content">
+<input id="__tabbed_3_11" name="__tabbed_3" type="radio" /><label for="__tabbed_3_11">pi_yong_xiong</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8287,16 +8239,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td>8358</td>
-<td>64</td>
-<td>1007</td>
-<td>a5000</td>
-<td>8</td>
-<td>24</td>
-<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
-</tr>
-<tr>
 <td>4</td>
 <td>6326</td>
 <td>32</td>
@@ -8316,14 +8258,23 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>48</td>
 <td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
 </tr>
+<tr>
+<td>1</td>
+<td>8358</td>
+<td>64</td>
+<td>1007</td>
+<td>a5000</td>
+<td>8</td>
+<td>24</td>
+<td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
+</tr>
 </tbody>
 </table>
 </div>
 </div>
 </details>
 <h3 id="ycga-partitions">YCGA Partitions</h3>
-<p>The following partitions are intended for projects related to the <a href="http://ycga.yale.edu/">Yale Center for 
-Genome Analysis</a>. Please do not use these partitions for other projects. Access is granted on a group basis. If you need access to these partitions, please <a href="/#get-help">contact us</a> to get approved and added.</p>
+<p>The following partitions are intended for projects related to the <a href="http://ycga.yale.edu/">Yale Center for Genome Analysis</a>. Please do not use these partitions for other projects. Access is granted on a group basis. If you need access to these partitions, please <a href="/#get-help">contact us</a> to get approved and added.</p>
 <details class="summary">
 <summary>YCGA Partitions (click to expand)</summary>
 <div class="tabbed-set" data-tabs="4:4"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><label for="__tabbed_4_1">ycga</label><div class="tabbed-content">
@@ -8343,7 +8294,7 @@ Genome Analysis</a>. Please do not use these partitions for other projects. Acce
 <tbody>
 <tr>
 <td>Maximum job time limit</td>
-<td><code>2-00:00:00</code></td>
+<td><code>3-00:00:00</code></td>
 </tr>
 <tr>
 <td>Maximum CPUs per group</td>
@@ -8495,11 +8446,11 @@ Genome Analysis</a>. Please do not use these partitions for other projects. Acce
 </tr>
 <tr>
 <td>Maximum CPUs per user</td>
-<td><code>32</code></td>
+<td><code>64</code></td>
 </tr>
 <tr>
 <td>Maximum memory per user</td>
-<td><code>239G</code></td>
+<td><code>479G</code></td>
 </tr>
 </tbody>
 </table>
