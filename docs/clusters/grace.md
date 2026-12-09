@@ -32,6 +32,9 @@ These are made available to researchers via [software modules](/applications/mod
 
 Grace is made up of several kinds of compute nodes. We group them into (sometimes overlapping) [Slurm partitions](/clusters-at-yale/job-scheduling) meant to serve different purposes. By combining the `--partition` and [`--constraint`](/clusters-at-yale/job-scheduling/resource-requests#features-and-constraints) Slurm options you can more finely control what nodes your jobs can run on.
 
+!!! tip "Grace Downsizing"
+    On December 9th, all air-cooled nodes were decommissioned off of Grace, including many dedicated partitions. Visit the [Grace & McCleary Decommission Documentation](/clusters/grace-mccleary-decommission) for more information.
+
 --8<-- "snippets/submission_rate_limit.md"
 
 ### Public Partitions
