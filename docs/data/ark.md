@@ -3,7 +3,7 @@
 ## Overview
 
 Ark is a nearline storage service provided by the YCRC for the safe storage of research data.
-The Ark service can accommodate storage allocation up to 250 TiB and is intended for data that is not currently in active use, but will be needed again in the future.
+The Ark service can accommodate storage allocation up to 100 TiB and is intended for data that is not currently in active use, but will be needed again in the future.
 Ark is **not** designed for direct computation on YCRC's clusters — instead, data must be staged from Ark to a YCRC cluster using Globus.
 
 ### Data Redundancy
@@ -12,7 +12,7 @@ The YCRC maintains two copies — one at MGHPCC and one at West Campus — which
 In addition, Ark maintains a week of snapshots, which protects against inadvertent deletion.
 
 !!! tip
-  You do not to need to be a YCRC cluster user to use Ark. Ark allocations are accessible via [Globus](/data/globus/) or SMB. Ark can also accessible on your own computer via a network mount. 
+     You do not to need to be a YCRC cluster user to use Ark. Ark allocations are accessible via [Globus](/data/globus/) and also accessible as a network mount on your own computer (via SMB). 
 
 ## Request Ark Storage
 
@@ -28,7 +28,7 @@ You will be asked for the following information.
 
 - Valid COA for charging
 - NetIDs of all group members who should have access
-- The requested quota (quotas are currently limited to 10-250 TiB, in increments of 5 TiB)
+- The requested quota (quotas are currently limited to 10-100 TiB, in increments of 5 TiB)
 
 ## Use Ark Storage
 
@@ -50,7 +50,7 @@ Ark is available in two ways. Ark is **not** designed for direct computation on 
 - Connect to the Ark Globus endpoint "Yale CRC Ark", and navigate to `<allocation-name>`. We will confirm your `<allocation-name>` with you after approval of your Ark storage request.
 - From there you can stage data to Bouchet cluster storage (e.g. scratch) or transfer to any other Globus endpoint.
 
-### Mount Ark on Your Own Computer
+#### Mount Ark on Your Own Computer
 
 - **Windows**: Mount `\\ark.ycrc.yale.edu\<allocation-name>` using `yale\netid` as the username and your NetID password.
 - **Mac**: In Finder, use "Go → Connect to Server" and enter `smb://ark.ycrc.yale.edu/<allocation-name>` as a "registered user." Authenticate with your NetID and password.
@@ -62,7 +62,7 @@ Ark is available in two ways. Ark is **not** designed for direct computation on 
 ### Add Additional Users
 
 If you would like to add additional users to an existing allocation, the PI of the allocation can submit a request to [research.computing@yale.edu](mailto:research.computing@yale.edu) and include the PI's name and the netids of any users to be added to the allocation. 
-All changes to account membership require PI approval.
+All changes to allocation membership require PI approval.
 Each new users will be granted a subdirectory as described above.
 
 ## Maintenance and Downtime

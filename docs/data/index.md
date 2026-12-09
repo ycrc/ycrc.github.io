@@ -16,12 +16,16 @@ Additional project-style storage allocations can be purchased. See [here](/data/
 
 ## Ark Nearline Storage
 
-- **Capacity: Currently 10-100TiB per share. Cost: $2/TiB/Month**
+- **Capacity: Currently 10-100TiB per allication. Cost: $2/TiB/Month**
 - **No sensitive data is allowed**
 - **Accessed via shared drive and Globus**
 - **Data is replicated offsite for safety**
 
-Faculty PIs may request an allocation on Ark. You will be asked for a quota, the netids of the users who should have access, and a charge account (COA). The share will be structured similar to project shares: a folder for each netid, and a shared folder. The share is not mounted on YCRC's clusters. It is accessed via the Ark Globus endpoint (Yale CRC Ark).  For more information, see [Ark](/data/Ark).
+PIs may request an allocation on Ark. 
+You will be asked for a quota, the netids of the users who should have access, and a charge account (COA). 
+The allocation will be structured similar to a cluster's project space: a folder for each netid, and a shared folder. 
+Ark allocations are accessed via the Ark Globus endpoint (Yale CRC Ark) and not mounted on YCRC's clusters.
+For more information, see [Ark](/data/ark).
 
 ## Google Drive via EliApps
 

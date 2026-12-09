@@ -68,7 +68,6 @@ plugins:
             'clusters-at-yale/applications/modules.md': 'applications/modules.md'
             'clusters-at-yale/applications/toolchains.md': 'applications/toolchains.md'
             'clusters-at-yale/guides/jupyter.md': 'clusters-at-yale/access/ood-jupyter.md'
-            'data/Ark.md': 'data/ark.md'
 
 extra:
   social:
