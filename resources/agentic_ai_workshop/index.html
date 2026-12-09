@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://docs.ycrc.yale.edu/resources/agentic_ai_workshop/">
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.3.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.3.0, mkdocs-material-7.3.6">
     
     
       
@@ -3094,13 +3094,13 @@
 <ol>
 <li>
 <p>Request an allocation on the <code>agent</code> partition:</p>
-<div class="highlight"><pre><span></span><code>salloc<span class="w"> </span>-p<span class="w"> </span>agent<span class="w"> </span>--mem<span class="o">=</span>8G<span class="w"> </span>-t<span class="w"> </span><span class="m">4</span>:00:00
+<div class="highlight"><pre><span></span><code>salloc -p agent --mem<span class="o">=</span>8G -t <span class="m">4</span>:00:00
 </code></pre></div>
 <p>The workshop exercises do not require a GPU.</p>
 </li>
 <li>
 <p>Load the module and start the agent. </p>
-<div class="highlight"><pre><span></span><code>module<span class="w"> </span>load<span class="w"> </span>local-coding-agents
+<div class="highlight"><pre><span></span><code>module load local-coding-agents
 claude
 </code></pre></div>
 </li>

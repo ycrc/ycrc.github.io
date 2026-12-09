@@ -16,7 +16,7 @@
         <link rel="canonical" href="https://docs.ycrc.yale.edu/clusters/mccleary/">
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-1.3.1, mkdocs-material-7.3.6">
+      <meta name="generator" content="mkdocs-1.3.0, mkdocs-material-7.3.6">
     
     
       
@@ -6888,9 +6888,9 @@ These are made available to researchers via <a href="/applications/modules/">sof
 </details>
 <h2 id="partitions-and-hardware">Partitions and Hardware</h2>
 <p>McCleary is made up of several kinds of compute nodes. We group them into (sometimes overlapping) <a href="/clusters-at-yale/job-scheduling">Slurm partitions</a> meant to serve different purposes. By combining the <code>--partition</code> and <a href="/clusters-at-yale/job-scheduling/resource-requests#features-and-constraints"><code>--constraint</code></a> Slurm options you can more finely control what nodes your jobs can run on.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>YCGA sequence data user?  To avoid being charged for your cpu usage for YCGA-related work, make sure to submit jobs to the ycga partition with -p ycga.</p>
+<div class="admonition tip">
+<p class="admonition-title">McCleary Downsizing</p>
+<p>On December 9th, most air-cooled nodes were decommissioned off of McCleary, including many dedicated partitions. Visit the <a href="/clusters/grace-mccleary-decommission">Grace &amp; McCleary Decommission Documentation</a> for more information.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Job Submission Limits</p>
@@ -6908,7 +6908,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </div>
 <h3 id="public-partitions">Public Partitions</h3>
 <p>See each tab below for more information about the available common use partitions.</p>
-<div class="tabbed-set" data-tabs="2:9"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">day</label><div class="tabbed-content">
+<div class="tabbed-set" data-tabs="2:7"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><label for="__tabbed_2_1">day</label><div class="tabbed-content">
 <p>Use the day partition for most batch jobs. This is the default if you don't specify one with <code>--partition</code>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -6960,18 +6960,11 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>26</td>
+<td>24</td>
 <td>8358</td>
 <td>64</td>
 <td>983</td>
 <td>icelake, avx512, 8358, nogpu, bigtmp, common</td>
-</tr>
-<tr>
-<td>5</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, oldest, common</td>
 </tr>
 </tbody>
 </table>
@@ -7024,11 +7017,11 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>7</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, oldest, common</td>
+<td>2</td>
+<td>8358</td>
+<td>64</td>
+<td>983</td>
+<td>icelake, avx512, 8358, nogpu, bigtmp, common</td>
 </tr>
 </tbody>
 </table>
@@ -7091,70 +7084,10 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>983</td>
 <td>icelake, avx512, 8358, nogpu, bigtmp, common</td>
 </tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, oldest, common</td>
-</tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><label for="__tabbed_2_4">long</label><div class="tabbed-content">
-<p>Use the long partition for jobs that need a longer runtime than week allows.</p>
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=7-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the long partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>28-00:00:00</code></td>
-</tr>
-<tr>
-<td>Maximum CPUs per group</td>
-<td><code>36</code></td>
-</tr>
-<tr>
-<td>Maximum CPUs per user</td>
-<td><code>36</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, oldest, common</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><label for="__tabbed_2_5">gpu</label><div class="tabbed-content">
+<input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><label for="__tabbed_2_4">gpu</label><div class="tabbed-content">
 <p>Use the gpu partition for jobs that make use of GPUs. You must <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus">request GPUs explicitly</a> with the <code>--gpus</code> option in order to use them. For example, <code>--gpus=gtx1080ti:2</code> would request 2 GeForce GTX 1080Ti GPUs per node.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7205,16 +7138,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>9</td>
-<td>6326</td>
-<td>32</td>
-<td>206</td>
-<td>a5000</td>
-<td>4</td>
-<td>24</td>
-<td>icelake, avx512, 6326, doubleprecision, a5000, common</td>
-</tr>
-<tr>
 <td>1</td>
 <td>8358</td>
 <td>64</td>
@@ -7234,40 +7157,10 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>80</td>
 <td>icelake, avx512, 8358, gpu, bigtmp, common, doubleprecision, a100, a100-80g</td>
 </tr>
-<tr>
-<td>1</td>
-<td>8358</td>
-<td>64</td>
-<td>984</td>
-<td>a100</td>
-<td>4</td>
-<td>80</td>
-<td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
-</tr>
-<tr>
-<td>3</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, rtx3090</td>
-</tr>
-<tr>
-<td>4</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, bigtmp, rtx5000</td>
-</tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><label for="__tabbed_2_6">gpu_devel</label><div class="tabbed-content">
+<input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><label for="__tabbed_2_5">gpu_devel</label><div class="tabbed-content">
 <p>Use the gpu_devel partition to debug jobs that make use of GPUs, or to develop GPU-enabled code.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7322,116 +7215,19 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>3</td>
-<td>6326</td>
-<td>32</td>
-<td>206</td>
-<td>a5000</td>
-<td>4</td>
-<td>24</td>
-<td>icelake, avx512, 6326, doubleprecision, a5000, common</td>
-</tr>
-<tr>
-<td>2</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, bigtmp, rtx5000</td>
-</tr>
-<tr>
 <td>1</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
+<td>8358</td>
+<td>64</td>
+<td>984</td>
 <td>a100</td>
 <td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, common, bigtmp, oldest, a100, a100-40g</td>
+<td>80</td>
+<td>icelake, avx512, 8358, doubleprecision, bigtmp, common, a100, a100-80g</td>
 </tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><label for="__tabbed_2_7">bigmem</label><div class="tabbed-content">
-<p>Use the bigmem partition for jobs that have memory requirements other partitions can't handle.</p>
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the bigmem partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>1-00:00:00</code></td>
-</tr>
-<tr>
-<td>Maximum CPUs per user</td>
-<td><code>32</code></td>
-</tr>
-<tr>
-<td>Maximum memory per user</td>
-<td><code>3960G</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4</td>
-<td>6346</td>
-<td>32</td>
-<td>3960</td>
-<td>icelake, avx512, 6346, nogpu, bigtmp, common</td>
-</tr>
-<tr>
-<td>3</td>
-<td>6240</td>
-<td>36</td>
-<td>1486</td>
-<td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6234</td>
-<td>16</td>
-<td>1486</td>
-<td>cascadelake, avx512, 6234, nogpu, common, bigtmp</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_2_8" name="__tabbed_2" type="radio" /><label for="__tabbed_2_8">scavenge</label><div class="tabbed-content">
+<input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><label for="__tabbed_2_6">scavenge</label><div class="tabbed-content">
 <p>Use the scavenge partition to run preemptable jobs on more resources than normally allowed. For more information about scavenge, see the <a href="/clusters-at-yale/job-scheduling/scavenge">Scavenge documentation</a>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7502,7 +7298,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
 </tr>
 <tr>
-<td>17</td>
+<td>5</td>
 <td>6326</td>
 <td>32</td>
 <td>206</td>
@@ -7612,7 +7408,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 6346, nogpu, bigtmp, common</td>
 </tr>
 <tr>
-<td>41</td>
+<td>39</td>
 <td>6240</td>
 <td>36</td>
 <td>180</td>
@@ -7622,50 +7418,10 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
 </tr>
 <tr>
-<td>4</td>
-<td>6240</td>
-<td>36</td>
-<td>730</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-<tr>
-<td>4</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-<tr>
-<td>12</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, oldest, common</td>
-</tr>
-<tr>
-<td>9</td>
+<td>1</td>
 <td>6240</td>
 <td>36</td>
 <td>163</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>166</td>
 <td></td>
 <td></td>
 <td></td>
@@ -7673,16 +7429,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tr>
 <tr>
 <td>3</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, rtx3090</td>
-</tr>
-<tr>
-<td>6</td>
 <td>6240</td>
 <td>36</td>
 <td>1486</td>
@@ -7690,36 +7436,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td></td>
 <td></td>
 <td>cascadelake, avx512, 6240, nogpu, pi, bigtmp, oldest</td>
-</tr>
-<tr>
-<td>10</td>
-<td>8268</td>
-<td>48</td>
-<td>352</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 8268, nogpu, bigtmp, pi</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6248r</td>
-<td>48</td>
-<td>352</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6248r, nogpu, pi, bigtmp</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6234</td>
-<td>16</td>
-<td>1486</td>
-<td></td>
-<td></td>
-<td></td>
-<td>cascadelake, avx512, 6234, nogpu, common, bigtmp</td>
 </tr>
 <tr>
 <td>1</td>
@@ -7730,106 +7446,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>4</td>
 <td>16</td>
 <td>cascadelake, avx512, 6240, pi, oldest, v100</td>
-</tr>
-<tr>
-<td>4</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, bigtmp, rtx5000</td>
-</tr>
-<tr>
-<td>8</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, pi, bigtmp, rtx5000</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6226r</td>
-<td>32</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6226r, doubleprecision, pi, rtx3090</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx2080ti</td>
-<td>4</td>
-<td>11</td>
-<td>cascadelake, avx512, 6240, singleprecision, pi, bigtmp, oldest, rtx2080ti</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6242</td>
-<td>32</td>
-<td>981</td>
-<td>rtx8000</td>
-<td>2</td>
-<td>48</td>
-<td>cascadelake, avx512, 6242, doubleprecision, pi, bigtmp, oldest, rtx8000</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>730</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
 </tr>
 <tr>
 <td>1</td>
@@ -7864,7 +7480,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_2_9" name="__tabbed_2" type="radio" /><label for="__tabbed_2_9">scavenge_gpu</label><div class="tabbed-content">
+<input id="__tabbed_2_7" name="__tabbed_2" type="radio" /><label for="__tabbed_2_7">scavenge_gpu</label><div class="tabbed-content">
 <p>Use the scavenge_gpu partition to run preemptable jobs on more GPU resources than normally allowed. For more information about scavenge, see the <a href="/clusters-at-yale/job-scheduling/scavenge">Scavenge documentation</a>.</p>
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
@@ -7925,7 +7541,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a5000</td>
 </tr>
 <tr>
-<td>17</td>
+<td>5</td>
 <td>6326</td>
 <td>32</td>
 <td>206</td>
@@ -8005,16 +7621,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
 </tr>
 <tr>
-<td>3</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, rtx3090</td>
-</tr>
-<tr>
 <td>1</td>
 <td>6240</td>
 <td>36</td>
@@ -8023,106 +7629,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>4</td>
 <td>16</td>
 <td>cascadelake, avx512, 6240, pi, oldest, v100</td>
-</tr>
-<tr>
-<td>4</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, common, bigtmp, rtx5000</td>
-</tr>
-<tr>
-<td>8</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, pi, bigtmp, rtx5000</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6226r</td>
-<td>32</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6226r, doubleprecision, pi, rtx3090</td>
-</tr>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx2080ti</td>
-<td>4</td>
-<td>11</td>
-<td>cascadelake, avx512, 6240, singleprecision, pi, bigtmp, oldest, rtx2080ti</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6242</td>
-<td>32</td>
-<td>981</td>
-<td>rtx8000</td>
-<td>2</td>
-<td>48</td>
-<td>cascadelake, avx512, 6242, doubleprecision, pi, bigtmp, oldest, rtx8000</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>730</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
 </tr>
 <tr>
 <td>2</td>
@@ -8142,221 +7648,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <p>With few exceptions, jobs submitted to private partitions are not considered when calculating your group's <a href="/clusters-at-yale/job-scheduling/fairshare/">Fairshare</a>. Your group can purchase additional hardware for private use, which we will make available as a <code>pi_groupname</code> partition. These nodes are purchased by you, but supported and administered by us. After vendor support expires, we retire compute nodes. Compute nodes can range from $10K to upwards of $50K depending on your requirements. If you are interested in purchasing nodes for your group, please <a href="/#get-help">contact us</a>.</p>
 <details class="summary">
 <summary>PI Partitions (click to expand)</summary>
-<div class="tabbed-set" data-tabs="3:32"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><label for="__tabbed_3_1">pi_bunick</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_bunick partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><label for="__tabbed_3_2">pi_butterwick</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_butterwick partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><label for="__tabbed_3_3">pi_chenlab</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_chenlab partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>14-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>8268</td>
-<td>48</td>
-<td>352</td>
-<td>cascadelake, avx512, 8268, nogpu, bigtmp, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><label for="__tabbed_3_4">pi_cryo_realtime</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=1-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_cryo_realtime partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>14-00:00:00</code></td>
-</tr>
-<tr>
-<td>Maximum GPUs per user</td>
-<td><code>12</code></td>
-</tr>
-<tr>
-<td>Maximum running jobs per user</td>
-<td><code>2</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6326</td>
-<td>32</td>
-<td>206</td>
-<td>a5000</td>
-<td>4</td>
-<td>24</td>
-<td>icelake, avx512, 6326, doubleprecision, a5000, common</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><label for="__tabbed_3_5">pi_cryoem</label><div class="tabbed-content">
+<div class="tabbed-set" data-tabs="3:12"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><label for="__tabbed_3_1">pi_cryoem</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=1-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8410,7 +7702,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </thead>
 <tbody>
 <tr>
-<td>6</td>
+<td>7</td>
 <td>6326</td>
 <td>32</td>
 <td>206</td>
@@ -8422,193 +7714,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_6" name="__tabbed_3" type="radio" /><label for="__tabbed_3_6">pi_dewan</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_dewan partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_7" name="__tabbed_3" type="radio" /><label for="__tabbed_3_7">pi_dijk</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_dijk partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_8" name="__tabbed_3" type="radio" /><label for="__tabbed_3_8">pi_dunn</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_dunn partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_9" name="__tabbed_3" type="radio" /><label for="__tabbed_3_9">pi_edwards</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_edwards partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_10" name="__tabbed_3" type="radio" /><label for="__tabbed_3_10">pi_falcone</label><div class="tabbed-content">
+<input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><label for="__tabbed_3_2">pi_falcone</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8682,51 +7788,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_11" name="__tabbed_3" type="radio" /><label for="__tabbed_3_11">pi_galvani</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_galvani partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>7</td>
-<td>8268</td>
-<td>48</td>
-<td>352</td>
-<td>cascadelake, avx512, 8268, nogpu, bigtmp, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_12" name="__tabbed_3" type="radio" /><label for="__tabbed_3_12">pi_gerstein</label><div class="tabbed-content">
+<input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><label for="__tabbed_3_3">pi_gerstein</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8777,7 +7839,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_13" name="__tabbed_3" type="radio" /><label for="__tabbed_3_13">pi_gerstein_gpu</label><div class="tabbed-content">
+<input id="__tabbed_3_4" name="__tabbed_3" type="radio" /><label for="__tabbed_3_4">pi_gerstein_gpu</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8828,30 +7890,10 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>80</td>
 <td>icelake, avx512, 8358, doubleprecision, bigtmp, pi, a100, a100-80g</td>
 </tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>8</td>
-<td>24</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, rtx3090</td>
-</tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_14" name="__tabbed_3" type="radio" /><label for="__tabbed_3_14">pi_hall</label><div class="tabbed-content">
+<input id="__tabbed_3_5" name="__tabbed_3" type="radio" /><label for="__tabbed_3_5">pi_hall</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8915,7 +7957,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_15" name="__tabbed_3" type="radio" /><label for="__tabbed_3_15">pi_hall_bigmem</label><div class="tabbed-content">
+<input id="__tabbed_3_6" name="__tabbed_3" type="radio" /><label for="__tabbed_3_6">pi_hall_bigmem</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -8959,7 +8001,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_16" name="__tabbed_3" type="radio" /><label for="__tabbed_3_16">pi_jetz</label><div class="tabbed-content">
+<input id="__tabbed_3_7" name="__tabbed_3" type="radio" /><label for="__tabbed_3_7">pi_jetz</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9000,254 +8042,10 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>1991</td>
 <td>icelake, avx512, 8358, nogpu, bigtmp, pi</td>
 </tr>
-<tr>
-<td>4</td>
-<td>6240</td>
-<td>36</td>
-<td>730</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-<tr>
-<td>4</td>
-<td>6240</td>
-<td>36</td>
-<td>352</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_17" name="__tabbed_3" type="radio" /><label for="__tabbed_3_17">pi_kleinstein</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_kleinstein partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_18" name="__tabbed_3" type="radio" /><label for="__tabbed_3_18">pi_krishnaswamy</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_krishnaswamy partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>730</td>
-<td>a100</td>
-<td>4</td>
-<td>40</td>
-<td>cascadelake, avx512, 6240, doubleprecision, pi, bigtmp, oldest, a100, a100-40g</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_19" name="__tabbed_3" type="radio" /><label for="__tabbed_3_19">pi_ma</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_ma partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>8268</td>
-<td>48</td>
-<td>352</td>
-<td>cascadelake, avx512, 8268, nogpu, bigtmp, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_20" name="__tabbed_3" type="radio" /><label for="__tabbed_3_20">pi_medzhitov</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_medzhitov partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>166</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_21" name="__tabbed_3" type="radio" /><label for="__tabbed_3_21">pi_miranker</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_miranker partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6248r</td>
-<td>48</td>
-<td>352</td>
-<td>cascadelake, avx512, 6248r, nogpu, pi, bigtmp</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_22" name="__tabbed_3" type="radio" /><label for="__tabbed_3_22">pi_ohern</label><div class="tabbed-content">
+<input id="__tabbed_3_8" name="__tabbed_3" type="radio" /><label for="__tabbed_3_8">pi_ohern</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9291,7 +8089,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_23" name="__tabbed_3" type="radio" /><label for="__tabbed_3_23">pi_reinisch</label><div class="tabbed-content">
+<input id="__tabbed_3_9" name="__tabbed_3" type="radio" /><label for="__tabbed_3_9">pi_reinisch</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9345,7 +8143,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_24" name="__tabbed_3" type="radio" /><label for="__tabbed_3_24">pi_sestan</label><div class="tabbed-content">
+<input id="__tabbed_3_10" name="__tabbed_3" type="radio" /><label for="__tabbed_3_10">pi_sestan</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9389,235 +8187,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_25" name="__tabbed_3" type="radio" /><label for="__tabbed_3_25">pi_sigworth</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_sigworth partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx2080ti</td>
-<td>4</td>
-<td>11</td>
-<td>cascadelake, avx512, 6240, singleprecision, pi, bigtmp, oldest, rtx2080ti</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_26" name="__tabbed_3" type="radio" /><label for="__tabbed_3_26">pi_sindelar</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_sindelar partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>rtx2080ti</td>
-<td>4</td>
-<td>11</td>
-<td>cascadelake, avx512, 6240, singleprecision, pi, bigtmp, oldest, rtx2080ti</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_27" name="__tabbed_3" type="radio" /><label for="__tabbed_3_27">pi_tomography</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=1-00:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">GPU jobs need GPUs!</p>
-<p>Jobs submitted to this partition  do not request a GPU by default. You must request one with the <a href="/clusters-at-yale/job-scheduling/resource-requests/#request-gpus"><code>--gpus</code></a> option.</p>
-</div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_tomography partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>4-00:00:00</code></td>
-</tr>
-<tr>
-<td>Maximum CPUs per user</td>
-<td><code>32</code></td>
-</tr>
-<tr>
-<td>Maximum GPUs per user</td>
-<td><code>24</code></td>
-</tr>
-<tr>
-<td>Maximum running jobs per user</td>
-<td><code>2</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>GPU Type</th>
-<th>GPUs/Node</th>
-<th>vRAM/GPU (GB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>8</td>
-<td>5222</td>
-<td>8</td>
-<td>163</td>
-<td>rtx5000</td>
-<td>4</td>
-<td>16</td>
-<td>cascadelake, avx512, 5222, doubleprecision, pi, bigtmp, rtx5000</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6242</td>
-<td>32</td>
-<td>981</td>
-<td>rtx8000</td>
-<td>2</td>
-<td>48</td>
-<td>cascadelake, avx512, 6242, doubleprecision, pi, bigtmp, oldest, rtx8000</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_28" name="__tabbed_3" type="radio" /><label for="__tabbed_3_28">pi_townsend</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_townsend partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>180</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_29" name="__tabbed_3" type="radio" /><label for="__tabbed_3_29">pi_tsang</label><div class="tabbed-content">
+<input id="__tabbed_3_11" name="__tabbed_3" type="radio" /><label for="__tabbed_3_11">pi_tsang</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9661,51 +8231,7 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 </tbody>
 </table>
 </div>
-<input id="__tabbed_3_30" name="__tabbed_3" type="radio" /><label for="__tabbed_3_30">pi_ya-chi_ho</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_ya-chi_ho partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>8268</td>
-<td>48</td>
-<td>352</td>
-<td>cascadelake, avx512, 8268, nogpu, bigtmp, pi</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_31" name="__tabbed_3" type="radio" /><label for="__tabbed_3_31">pi_yong_xiong</label><div class="tabbed-content">
+<input id="__tabbed_3_12" name="__tabbed_3" type="radio" /><label for="__tabbed_3_12">pi_yong_xiong</label><div class="tabbed-content">
 <p><strong>Request Defaults</strong></p>
 <p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
 <div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
@@ -9775,60 +8301,6 @@ To terminate the job, click the "Delete" button in your "My Interactive Apps" pa
 <td>8</td>
 <td>48</td>
 <td>icelake, avx512, 8358, doubleprecision, pi, bigtmp, l40s,</td>
-</tr>
-<tr>
-<td>1</td>
-<td>6226r</td>
-<td>32</td>
-<td>163</td>
-<td>rtx3090</td>
-<td>4</td>
-<td>24</td>
-<td>cascadelake, avx512, 6226r, doubleprecision, pi, rtx3090</td>
-</tr>
-</tbody>
-</table>
-</div>
-<input id="__tabbed_3_32" name="__tabbed_3" type="radio" /><label for="__tabbed_3_32">pi_zhao</label><div class="tabbed-content">
-<p><strong>Request Defaults</strong></p>
-<p>Unless specified, your jobs will run with the following options to <code>salloc</code> and <code>sbatch</code> options for this partition.</p>
-<div class="highlight"><pre><span></span><code>--time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-</code></pre></div>
-<p><strong>Job Limits</strong></p>
-<p>Jobs submitted to the pi_zhao partition are subject to the following limits:</p>
-<table>
-<thead>
-<tr>
-<th>Limit</th>
-<th>Value</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Maximum job time limit</td>
-<td><code>7-00:00:00</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Available Compute Nodes</strong></p>
-<p>Requests for <code>--cpus-per-task</code> and <code>--mem</code> can't exceed what is available on a single compute node.</p>
-<table>
-<thead>
-<tr>
-<th>Count</th>
-<th>CPU Type</th>
-<th>CPUs/Node</th>
-<th>Memory/Node (GiB)</th>
-<th>Node Features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2</td>
-<td>6240</td>
-<td>36</td>
-<td>163</td>
-<td>cascadelake, avx512, 6240, nogpu, bigtmp, standard, pi</td>
 </tr>
 </tbody>
 </table>
@@ -10133,7 +8605,7 @@ Genome Analysis</a>. Please do not use these partitions for other projects. Acce
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">September 30, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 9, 2026</span>
       
     
   </small>
