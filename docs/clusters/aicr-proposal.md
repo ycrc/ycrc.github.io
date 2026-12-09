@@ -10,7 +10,7 @@ If a project is not renewed (either not accepted or not resubmitted), the team m
 
 ## Eligibility
 
-Applications must be led by a full-time Yale faculty or staff member [who is eligible to serve as a Principal Investigator (PI) for external grants](https://your.yale.edu/policies-procedures/1310-principal-investigator-eligibility-requirements-sponsored-projects#1310.1). 
+Applications must be submitted by a full-time Yale faculty or staff member [who is eligible to serve as a Principal Investigator (PI) for external grants](https://your.yale.edu/policies-procedures/1310-principal-investigator-eligibility-requirements-sponsored-projects#1310.1). 
 
 **One Submission per Call:** A PI may submit one proposal per 6-month application cycle for a 12-month project allocation. Each proposal should describe a specific research project with clearly defined goals and computational resource needs. 
 
