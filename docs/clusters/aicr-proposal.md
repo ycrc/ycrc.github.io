@@ -10,13 +10,15 @@ If a project is not renewed (either not accepted or not resubmitted), the team m
 
 ## Eligibility
 
-Applications must be submitted by a full-time Yale faculty or staff member [who is eligible to serve as a Principal Investigator (PI) for external grants](https://your.yale.edu/policies-procedures/1310-principal-investigator-eligibility-requirements-sponsored-projects#1310.1). 
+**PI Eligibility.** Applications must be submitted by a full-time Yale faculty or staff member [who is eligible to serve as a Principal Investigator (PI) for external grants](https://your.yale.edu/policies-procedures/1310-principal-investigator-eligibility-requirements-sponsored-projects#1310.1). 
 
-**One Submission per Call:** A PI may submit one proposal per 6-month application cycle for a 12-month project allocation. Each proposal should describe a specific research project with clearly defined goals and computational resource needs. 
+**One Submission per Call.** A PI may submit one proposal per 6-month application cycle for a 12-month project allocation. Each proposal should describe a specific research project with clearly defined goals and computational resource needs. 
 
-Applicants must identify up to four team members who will require access to AICR and briefly describe each person's role in the proposed project (see Section C). Changes to authorized personnel may be requested during the allocation period.
+**Suitability**. AICR is intended for established AI and/or machine learning workloads that have demonstrated the ability to effectively use large GPU allocations and that cannot be effectively accommodated by Yale's existing HPC resources.
 
-AICR may be used only with data classified as low risk. Projects involving moderate- or high-risk data, controlled datasets, protected health information (PHI), or personally identifiable information (PII) are not eligible.
+**Team Size Limit.** Applicants must identify up to four team members who will require access to AICR and briefly describe each person's role in the proposed project (see Section C). Changes to authorized personnel may be requested during the allocation period.
+
+**Data Risk Classification**. AICR may be used only with data classified as low risk. Projects involving moderate- or high-risk data, controlled datasets, protected health information (PHI), or personally identifiable information (PII) are not eligible.
 
 ## Prepare Your Proposal
 

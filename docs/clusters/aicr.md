@@ -6,11 +6,11 @@ AICR is a partnership between the Commonwealth of Massachusetts and MGHPCC's six
 
 ## Is AICR Right for My Research?
 
-AICR is a specialized resource intended for experienced researchers with established, large-scale AI/ML workloads that cannot be effectively accommodated by Yale's existing HPC resources.
+AICR is a specialized resource intended for experienced researchers with established, large-scale AI and/or Machine Learningworkloads that cannot be effectively accommodated by Yale's existing HPC resources.
 
 Yale already provides substantial GPU capacity on its existing HPC systems. Bouchet includes H200, B200, and other GPU resources for low-risk research data, while Hopper provides substantial H200 and B200 GPU capacity for research involving regulated or other high-risk data. **Most GPU workloads should continue to run on Bouchet or Hopper, as appropriate for the data involved.** This includes single-GPU workloads and many workloads using multiple GPUs within a single node.
 
-AICR is intended primarily for established workloads that have demonstrated the ability to effectively use large GPU allocations and need to scale beyond the resources that can reasonably be provided on Bouchet, particularly for large multi-node GPU jobs. Examples include distributed model training and other AI or AI-enabled workflows that require many GPUs simultaneously.
+AICR is intended primarily for established AI/ML workloads that have demonstrated the ability to effectively use large GPU allocations and need to scale beyond the resources that can reasonably be provided on Bouchet, particularly for large multi-node GPU jobs. Examples include distributed model training and other AI or AI-enabled workflows that require many GPUs simultaneously.
 
 ### A Shared Institutional Resource
 
