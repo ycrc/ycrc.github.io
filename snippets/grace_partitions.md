@@ -26,7 +26,9 @@
 
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
     |---|---|---|---|---|
-    |64|6342|48|487|icelake, avx512, 6342, nogpu, standard, common, bigtmp|
+    |2|6342|48|1999|icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
+    |63|6342|48|487|icelake, avx512, 6342, nogpu, standard, common, bigtmp|
+    |15|6342|48|487|icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
 
 === "devel"
 
@@ -185,15 +187,11 @@
     |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
     |---|---|---|---|---|---|---|---|
     |8|6442|48|487||||sapphirerapids, avx512, 6442Y, nogpu, standard, pi, bigtmp|
-    |1|6326|32|983|l40s|4|48|icelake, avx512, 6326, pi, standard, bigtmp, l40s|
-    |84|6342|48|487||||icelake, avx512, 6342, nogpu, standard, common, bigtmp|
     |6|6342|48|1999||||icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
     |50|6342|48|487||||icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
+    |84|6342|48|487||||icelake, avx512, 6342, nogpu, standard, common, bigtmp|
     |2|6342|48|984|a100|4|80|icelake, avx512, 6342, doubleprecision, bigtmp, common, gpu, a100, a100-80g|
     |2|6326|32|984|a100|4|80|icelake, avx512, 6326, doubleprecision, bigtmp, common, gpu, a100, a100-80g|
-    |1|6326|32|1001|a100|4|80|icelake, avx512, 6326, doubleprecision, bigtmp, pi, a100, a100-80g, oldest|
-    |2|6326|32|206|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
-    |2|6326|32|468|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
 
 === "scavenge_gpu"
 
@@ -319,8 +317,6 @@ With few exceptions, jobs submitted to private partitions are not considered whe
         --time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
         ```
 
-        !!! warning "GPU jobs need GPUs!"
-            Jobs submitted to this partition  do not request a GPU by default. You must request one with the [`--gpus`](/clusters-at-yale/job-scheduling/resource-requests/#request-gpus) option.
         **Job Limits**
 
         Jobs submitted to the pi_manohar partition are subject to the following limits:
@@ -333,11 +329,9 @@ With few exceptions, jobs submitted to private partitions are not considered whe
 
         Requests for `--cpus-per-task` and `--mem` can't exceed what is available on a single compute node.
 
-        |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
-        |---|---|---|---|---|---|---|---|
-        |8|6342|48|487||||icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
-        |1|6326|32|1001|a100|4|80|icelake, avx512, 6326, doubleprecision, bigtmp, pi, a100, a100-80g, oldest|
-        |2|6326|32|468|a5000|4|24|icelake, avx512, 6326, doubleprecision, a5000, pi|
+        |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
+        |---|---|---|---|---|
+        |8|6342|48|487|icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
 
     === "pi_mingarelli"
 
@@ -419,6 +413,32 @@ With few exceptions, jobs submitted to private partitions are not considered whe
         |---|---|---|---|---|
         |2|6442|48|487|sapphirerapids, avx512, 6442Y, nogpu, standard, pi, bigtmp|
 
+    === "pi_panda"
+
+        **Request Defaults**
+
+        Unless specified, your jobs will run with the following options to `salloc` and `sbatch` options for this partition.
+
+        ``` text
+        --time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
+        ```
+
+        **Job Limits**
+
+        Jobs submitted to the pi_panda partition are subject to the following limits:
+
+        |Limit|Value|
+        |---|---|
+        |Maximum job time limit|`28-00:00:00`|
+
+        **Available Compute Nodes**
+
+        Requests for `--cpus-per-task` and `--mem` can't exceed what is available on a single compute node.
+
+        |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
+        |---|---|---|---|---|
+        |2|6342|48|487|icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
+
     === "pi_polimanti"
 
         **Request Defaults**
@@ -496,34 +516,6 @@ With few exceptions, jobs submitted to private partitions are not considered whe
         |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|Node Features|
         |---|---|---|---|---|
         |1|6342|48|487|icelake, avx512, 6342, nogpu, standard, pi, bigtmp|
-
-    === "pi_ying_rex"
-
-        **Request Defaults**
-
-        Unless specified, your jobs will run with the following options to `salloc` and `sbatch` options for this partition.
-
-        ``` text
-        --time=01:00:00 --nodes=1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=5120
-        ```
-
-        !!! warning "GPU jobs need GPUs!"
-            Jobs submitted to this partition  do not request a GPU by default. You must request one with the [`--gpus`](/clusters-at-yale/job-scheduling/resource-requests/#request-gpus) option.
-        **Job Limits**
-
-        Jobs submitted to the pi_ying_rex partition are subject to the following limits:
-
-        |Limit|Value|
-        |---|---|
-        |Maximum job time limit|`28-00:00:00`|
-
-        **Available Compute Nodes**
-
-        Requests for `--cpus-per-task` and `--mem` can't exceed what is available on a single compute node.
-
-        |Count|CPU Type|CPUs/Node|Memory/Node (GiB)|GPU Type|GPUs/Node|vRAM/GPU (GB)|Node Features|
-        |---|---|---|---|---|---|---|---|
-        |1|6326|32|983|l40s|4|48|icelake, avx512, 6326, pi, standard, bigtmp, l40s|
 
     === "pi_zhu"
 
