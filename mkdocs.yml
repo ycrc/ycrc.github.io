@@ -180,8 +180,8 @@ nav:
     - Data & Storage:
             - data/index.md
             - data/hpc-storage.md
-            - data/ark.md
             - data/backups.md
+            - data/ark.md
             - data/google-drive.md
             - data/ycga-data.md
             - Transfer Data:
