@@ -68,6 +68,7 @@ plugins:
             'clusters-at-yale/applications/modules.md': 'applications/modules.md'
             'clusters-at-yale/applications/toolchains.md': 'applications/toolchains.md'
             'clusters-at-yale/guides/jupyter.md': 'clusters-at-yale/access/ood-jupyter.md'
+            'data/Ark.md': 'data/ark.md'
 
 extra:
   social:
@@ -180,6 +181,7 @@ nav:
     - Data & Storage:
             - data/index.md
             - data/hpc-storage.md
+            - data/ark.md
             - data/backups.md
             - data/google-drive.md
             - data/ycga-data.md
