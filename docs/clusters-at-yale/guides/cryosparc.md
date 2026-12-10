@@ -13,7 +13,8 @@ To operate cryoSPARC on a YCRC cluster, please use our installer script followin
 
 **Please do steps 1 and 2 below right away**, as they are quick and easy, and it could take up to a day to get the needed responses.
 
-**If you have already installed cryoSPARC** : Skip step 1. When you do step 2, you may be notified that a 'YCRC cryoSPARC port' has been requested. If so, it is fine to use your old workflow in the meantime, while you wait for email notification that your port has been assigned.
+!!! note
+    If you have already installed cryoSPARC** : you may skip step 1 below. When you do step 2, you may be notified that a 'YCRC cryoSPARC port' has been requested. If so, it is fine to use your old workflow in the meantime, while you wait for email notification that your port has been assigned.
 
 1. **Request a cryoSPARC License** : Visit the Structura website and [fill out the License Request Form](https://cryosparc.com/download/).
 
