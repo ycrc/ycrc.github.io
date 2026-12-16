@@ -40,8 +40,7 @@ See each tab below for more information about the available common use partition
 
 ## Storage
 
-Bouchet has access to one filesystem called Roberts. 
-Roberts is an all-flash, NFS filesystem similar to the Palmer filesystem on Grace and McCleary.
+Bouchet has access to two filesystem, Roberts (VAST) and Boyd (GPFS). 
 For more details on the different storage spaces, see our [Cluster Storage](/data/hpc-storage) documentation.
 
 Your `~/project_pi_<netid of the pi>` and `~/scratch_pi_<netid of the pi>` directories are shortcuts. 
