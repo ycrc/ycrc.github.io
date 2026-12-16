@@ -59,3 +59,5 @@ For information on data recovery, see the [Backups and Snapshots](/data/backups)
 | project        | `/nfs/roberts/project`    | 4TiB/group                              | 5,000,000  | Yes     | >=2 days  |       |
 | scratch        | `/nfs/roberts/scratch`    | 10TiB/group                             | 15,000,000 | No      | No        |       |
 | pi             | `/nfs/roberts/pi`         | varies                                  | varies     | No      | >=2 days  |       |
+| pi             | `/gpfs/boyd/pi`         | varies                                  | varies     | No      | >=2 days  |       |
+
