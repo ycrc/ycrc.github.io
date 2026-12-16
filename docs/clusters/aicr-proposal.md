@@ -69,9 +69,7 @@ A CV and a list of references are optional. If included, submit them separately 
 
 ## How to Submit Your Proposal
 
-AICR Project Proposals should be submitted to Yale InfoReady Platform.
-Click the "Apply for AICR" button below to access the Platform and Submission Forms.
-
-[Apply to AICR (Due Dec 10, 2026)](https://yale.infoready4.com/#freeformCompetitionDetail/2020181){ .md-button }
+The Fall 2026 call for AICR Proposals closed on December 10th, 2026. 
+A Spring call will be announced in 2027.
 
 If you have any questions about AICR or the proposal process, contact the YCRC at [research.computing@yale.edu](mailto:research.computing@yale.edu)
