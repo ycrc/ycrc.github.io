@@ -1,4 +1,14 @@
 
+// redirect to lowercase
+<script>
+  window.onload = () => {
+    const currentURL = window.location.href;
+    const lowerCaseURL = currentURL.toLowerCase();
+    if (currentURL !== lowerCaseURL) {
+      location.replace(lowerCaseURL);
+    }
+  };
+</script>
 
 // Autoexpand Sidebar
 document.addEventListener("DOMContentLoaded", function() {
