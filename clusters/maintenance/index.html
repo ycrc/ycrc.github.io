@@ -3081,7 +3081,15 @@
 </tr>
 <tr>
 <td>2026 Dec 8</td>
-<td>Other clusters</td>
+<td>All clusters (rolling patches)</td>
+</tr>
+<tr>
+<td>2027 Apr</td>
+<td>Bouchet and Hopper (rolling patches)</td>
+</tr>
+<tr>
+<td>2027 Jun</td>
+<td>All clusters (multi-day downtime)</td>
 </tr>
 </tbody>
 </table>
@@ -3093,7 +3101,7 @@ We will give as much notice as possible in advance of these maintenance outages.
 We use this opportunity when jobs are not running and there are no users on the machine to perform upgrades and implement changes that would otherwise be disruptive to user activity.
 These activities include updating and patching the compute resources including the compute nodes, networking, service nodes and storage as well as making changes to critical infrastructure.
 In some cases, the cluster may return to service early. Under extenuating circumstances, we may choose to extend maintenance if necessary to make sure the system is stable before restoring access and jobs.</p>
-<p>In December we typically perform a shorter, limited disruption maintenance where a cluster is updated on a rolling basis.
+<p>In the fall, winter and spring we perform a shorter, limited disruption maintenance wherethe cluster is updated on a rolling basis.
 While the storage and login nodes are available throughout the maintenance, we will have a reduced capacity of compute nodes during the maintenance.</p>
 <h2 id="job-submission-before-maintenance">Job Submission before Maintenance</h2>
 <p>As the maintenance window approaches, the Slurm scheduler will not start any job if the job’s requested wallclock time extends
@@ -3112,7 +3120,7 @@ priority order.  All running jobs will be terminated at the start of the mainten
 <div class="md-source-date">
   <small>
     
-      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">August 11, 2026</span>
+      Last update: <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 21, 2026</span>
       
     
   </small>
