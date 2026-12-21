@@ -6,8 +6,10 @@ Please be mindful of these dates and schedule your work accordingly to avoid dis
 
 | Date            | Cluster  |
 |-----------------|----------|
-| 2026 Sept 15      | Bouchet and Hopper  |
-| 2026 Dec 8      | Other clusters |
+| 2026 Sept 15    | Bouchet and Hopper  |
+| 2026 Dec 8      | All clusters (rolling patches) |
+| 2027 Apr        | Bouchet and Hopper (rolling patches) |
+| 2027 Jun        | All clusters (multi-day downtime) |
 
 Communication will be sent to all users of the respective cluster both 4 weeks and 1 week prior to the maintenance period.
 
@@ -21,7 +23,7 @@ We use this opportunity when jobs are not running and there are no users on the 
 These activities include updating and patching the compute resources including the compute nodes, networking, service nodes and storage as well as making changes to critical infrastructure.
 In some cases, the cluster may return to service early. Under extenuating circumstances, we may choose to extend maintenance if necessary to make sure the system is stable before restoring access and jobs.
 
-In December we typically perform a shorter, limited disruption maintenance where a cluster is updated on a rolling basis.
+In the fall, winter and spring we perform a shorter, limited disruption maintenance wherethe cluster is updated on a rolling basis.
 While the storage and login nodes are available throughout the maintenance, we will have a reduced capacity of compute nodes during the maintenance.
 
 ## Job Submission before Maintenance
