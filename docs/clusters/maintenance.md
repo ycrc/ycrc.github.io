@@ -8,7 +8,7 @@ Please be mindful of these dates and schedule your work accordingly to avoid dis
 |-----------------|----------|
 | 2026 Sept 15    | Bouchet and Hopper (rolling patches)  |
 | 2026 Dec 8      | All clusters (rolling patches) |
-| 2027 Apr        | Bouchet and Hopper (rolling patches) |
+| 2027 Mar        | Bouchet and Hopper (rolling patches) |
 | 2027 Jun        | All clusters (multi-day downtime) |
 
 Communication will be sent to all users of the respective cluster both 4 weeks and 1 week prior to the maintenance period.
