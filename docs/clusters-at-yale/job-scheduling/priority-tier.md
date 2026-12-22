@@ -2,12 +2,9 @@
 
 ## Overview
 
-Effective December 1st 2024, the current YCRC CPU-Hour based service charges have been replaced with new Priority Tier service charges.
-The YCRC has added a new Priority Tier of partitions that is an opt-in, fast lane for computational jobs. 
-All computation on the “standard” tier of partitions (e.g. day, week, mpi, gpu)  no longer incur charges.
-Private nodes and scavenge partitions continue to not incur charges.
+The YCRC Priority Tier service  is an opt-in, fast lane for computational jobs. 
 
-The new compute charging model was developed in close collaboration with faculty, YCRC staff and university administrators to ensure the YCRC service charging models support the researchers who rely on our systems and the needs of the University.
+All computation on the “standard” tier of partitions (e.g. day, week, mpi, gpu), dedicated partitions and scavenge partitions do not incur charges.
 
 ## Access
 
@@ -26,7 +23,7 @@ During the Priority Tier onboarding process, the YCRC will require certain infor
 
 ### Job Submission
 
-As of December 1st, 2024, we introduced Priority Tier partitions on [Grace](/clusters/grace/), [McCleary](/clusters/mccleary/) and [Milgram](/clusters/milgram/), and subsequently on [Bouchet](/clusters/bouchet/) now that it is in production. Jobs submitted to a Priority Tier partition precede all pending jobs in the corresponding standard tier partitions in the scheduling queue to provide a “fast-lane”. The Priority Tier partitions are composed of the YCRC’s newest nodes and GPUs. Any compute resources not in use by a Priority Tier partition are available for use by the Standard Tier partitions.
+Jobs submitted to a Priority Tier partition precede all pending jobs in the corresponding standard tier partitions in the scheduling queue to provide a “fast-lane”. The Priority Tier partitions are composed of the YCRC’s newest nodes and GPUs. Any compute resources not in use by a Priority Tier partition are available for use by the Standard Tier partitions.
 
 | Partition       | Description       | Bouchet                     | Grace          | McCleary       | Milgram            |
 |-----------------|-------------------|-----------------------------|----------------|----------------|--------------------|
